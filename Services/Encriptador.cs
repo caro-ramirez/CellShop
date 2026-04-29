@@ -9,12 +9,21 @@ namespace Services
 {
     public class Encriptador
     {
-
         public static string Hash(string value)
         {
-            var md5 = new MD5CryptoServiceProvider();
-            var md5data = md5.ComputeHash(Encoding.ASCII.GetBytes(value));
-            return (new ASCIIEncoding()).GetString(md5data);
+            using (System.Security.Cryptography.MD5 md5 = System.Security.Cryptography.MD5.Create())
+            {
+                byte[] inputBytes = System.Text.Encoding.ASCII.GetBytes(value);
+                byte[] hashBytes = md5.ComputeHash(inputBytes);
+
+                // Convertir los bytes a string hexadecimal
+                System.Text.StringBuilder sb = new System.Text.StringBuilder();
+                for (int i = 0; i < hashBytes.Length; i++)
+                {
+                    sb.Append(hashBytes[i].ToString("X2")); // "X2" para mayúsculas
+                }
+                return sb.ToString();
+            }
         }
 
     }

@@ -9,7 +9,6 @@ namespace Services
 {
     public class SessionManager
     {
-
         private static SessionManager _session;
         private static object _lock = new Object();
 
@@ -20,28 +19,22 @@ namespace Services
 
         public Idioma idioma { get => Idioma; set => Idioma = value; }
 
-
         public static SessionManager GetInstance
         {
-
             get
             {
                 if (_session == null)
                 {
-
                     _session = null;
 
                     return _session;
                 }
                 else
                 {
-
                     return _session;
                 }
 
                 // throw new Exception("Session no iniciada");
-
-
             }
 
         }
@@ -49,11 +42,8 @@ namespace Services
 
         public static void Login(Usuario usuario)
         {
-
-
             lock (_lock)
             {
-
                 if (_session == null)
                 {
                     _session = new SessionManager();
@@ -67,21 +57,15 @@ namespace Services
                     throw new Exception("Sesion ya iniciada");
                 }
             }
-
-
-
         }
 
         public static void Logout()
         {
-
-
             lock (_lock)
             {
 
                 if (_session != null)
                 {
-
                     _session = null;
 
                 }
@@ -89,7 +73,6 @@ namespace Services
                 {
                     throw new Exception("Session no iniciada");
                 }
-
             }
         }
 
