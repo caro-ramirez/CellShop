@@ -54,7 +54,6 @@
     <Compile Include="Directorio.cs" />
     <Compile Include="DV.cs" />
     <Compile Include="Empleado.cs" />
-    <Compile Include="Especialidad.cs" />
     <Compile Include="Idioma.cs" />
     <Compile Include="IdiomaControl.cs" />
     <Compile Include="IMenuTranslationObserver.cs" />
@@ -62,7 +61,6 @@
     <Compile Include="IRol.cs" />
     <Compile Include="Menu.cs" />
     <Compile Include="MenuTranslation.cs" />
-    <Compile Include="ObraSocial.cs" />
     <Compile Include="Pedido.cs" />
     <Compile Include="Permiso.cs" />
     <Compile Include="Producto.cs" />

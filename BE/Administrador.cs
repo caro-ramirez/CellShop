@@ -8,7 +8,6 @@ namespace BE_H
 {
     public class Administrador : Empleado
     {
-
         private bool Admin;
 
         public bool admin
@@ -16,8 +15,5 @@ namespace BE_H
             get { return Admin; }
             set { Admin = true; }
         }
-
-
-
     }
 }

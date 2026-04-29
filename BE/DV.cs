@@ -9,8 +9,6 @@ namespace BE_H
 {
     public class DV
     {
-
-
 		private string Tabla;
 
 		public string tabla
@@ -35,7 +33,5 @@ namespace BE_H
 			get { return Fech; }
 			set { Fech = value; }
 		}
-
-
 	}
 }

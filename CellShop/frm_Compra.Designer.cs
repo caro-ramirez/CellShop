@@ -58,10 +58,11 @@
             // 
             // button5
             // 
-            this.button5.Font = new System.Drawing.Font("Microsoft Sans Serif", 6F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button5.Location = new System.Drawing.Point(15, 138);
+            this.button5.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button5.Location = new System.Drawing.Point(41, 254);
+            this.button5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(103, 31);
+            this.button5.Size = new System.Drawing.Size(238, 38);
             this.button5.TabIndex = 97;
             this.button5.Tag = "514";
             this.button5.Text = "Registrar Proveedor";
@@ -69,9 +70,11 @@
             // 
             // button4
             // 
-            this.button4.Location = new System.Drawing.Point(15, 370);
+            this.button4.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button4.Location = new System.Drawing.Point(13, 560);
+            this.button4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(103, 31);
+            this.button4.Size = new System.Drawing.Size(146, 38);
             this.button4.TabIndex = 96;
             this.button4.Tag = "520";
             this.button4.Text = "Buscar Producto";
@@ -80,10 +83,11 @@
             // 
             // button3
             // 
-            this.button3.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button3.Location = new System.Drawing.Point(122, 409);
+            this.button3.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button3.Location = new System.Drawing.Point(167, 608);
+            this.button3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(103, 32);
+            this.button3.Size = new System.Drawing.Size(146, 39);
             this.button3.TabIndex = 95;
             this.button3.Tag = "523";
             this.button3.Text = "Solicitar Cotizacion";
@@ -93,9 +97,11 @@
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(246, 212);
+            this.label9.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label9.Location = new System.Drawing.Point(378, 303);
+            this.label9.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(37, 13);
+            this.label9.Size = new System.Drawing.Size(52, 22);
             this.label9.TabIndex = 94;
             this.label9.Tag = "525";
             this.label9.Text = "Carrito";
@@ -103,18 +109,22 @@
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(246, 9);
+            this.label8.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label8.Location = new System.Drawing.Point(378, 19);
+            this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(55, 13);
+            this.label8.Size = new System.Drawing.Size(73, 22);
             this.label8.TabIndex = 93;
             this.label8.Tag = "524";
             this.label8.Text = "Productos";
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(15, 410);
+            this.button1.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.Location = new System.Drawing.Point(13, 610);
+            this.button1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(103, 31);
+            this.button1.Size = new System.Drawing.Size(146, 38);
             this.button1.TabIndex = 92;
             this.button1.Tag = "522";
             this.button1.Text = "Quitar Producto";
@@ -123,128 +133,158 @@
             // 
             // txtCategoria
             // 
-            this.txtCategoria.Location = new System.Drawing.Point(24, 344);
+            this.txtCategoria.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtCategoria.Location = new System.Drawing.Point(13, 525);
+            this.txtCategoria.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtCategoria.Name = "txtCategoria";
-            this.txtCategoria.Size = new System.Drawing.Size(199, 20);
+            this.txtCategoria.Size = new System.Drawing.Size(301, 27);
             this.txtCategoria.TabIndex = 91;
             // 
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(22, 328);
+            this.label4.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(9, 499);
+            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(52, 13);
+            this.label4.Size = new System.Drawing.Size(71, 22);
             this.label4.TabIndex = 90;
             this.label4.Tag = "519";
             this.label4.Text = "Categoria";
             // 
             // txtPrecio
             // 
-            this.txtPrecio.Location = new System.Drawing.Point(23, 299);
+            this.txtPrecio.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtPrecio.Location = new System.Drawing.Point(13, 456);
+            this.txtPrecio.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtPrecio.Name = "txtPrecio";
-            this.txtPrecio.Size = new System.Drawing.Size(199, 20);
+            this.txtPrecio.Size = new System.Drawing.Size(301, 27);
             this.txtPrecio.TabIndex = 89;
             // 
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(21, 283);
+            this.label5.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(9, 430);
+            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(37, 13);
+            this.label5.Size = new System.Drawing.Size(50, 22);
             this.label5.TabIndex = 88;
             this.label5.Tag = "518";
             this.label5.Text = "Precio";
             // 
             // txtNombreProd
             // 
-            this.txtNombreProd.Location = new System.Drawing.Point(22, 257);
+            this.txtNombreProd.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtNombreProd.Location = new System.Drawing.Point(13, 395);
+            this.txtNombreProd.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtNombreProd.Name = "txtNombreProd";
-            this.txtNombreProd.Size = new System.Drawing.Size(199, 20);
+            this.txtNombreProd.Size = new System.Drawing.Size(301, 27);
             this.txtNombreProd.TabIndex = 87;
             // 
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(20, 241);
+            this.label6.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.Location = new System.Drawing.Point(9, 369);
+            this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(90, 13);
+            this.label6.Size = new System.Drawing.Size(122, 22);
             this.label6.TabIndex = 86;
             this.label6.Tag = "517";
             this.label6.Text = "Nombre Producto";
             // 
             // txtCodProd
             // 
-            this.txtCodProd.Location = new System.Drawing.Point(22, 212);
+            this.txtCodProd.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtCodProd.Location = new System.Drawing.Point(13, 329);
+            this.txtCodProd.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtCodProd.Name = "txtCodProd";
-            this.txtCodProd.Size = new System.Drawing.Size(199, 20);
+            this.txtCodProd.Size = new System.Drawing.Size(301, 27);
             this.txtCodProd.TabIndex = 85;
             // 
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(20, 196);
+            this.label7.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.Location = new System.Drawing.Point(9, 303);
+            this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(86, 13);
+            this.label7.Size = new System.Drawing.Size(115, 22);
             this.label7.TabIndex = 84;
             this.label7.Tag = "516";
             this.label7.Text = "Codigo Producto";
             // 
             // txtApellidoCli
             // 
-            this.txtApellidoCli.Location = new System.Drawing.Point(23, 112);
+            this.txtApellidoCli.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtApellidoCli.Location = new System.Drawing.Point(15, 173);
+            this.txtApellidoCli.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtApellidoCli.Name = "txtApellidoCli";
-            this.txtApellidoCli.Size = new System.Drawing.Size(199, 20);
+            this.txtApellidoCli.Size = new System.Drawing.Size(299, 27);
             this.txtApellidoCli.TabIndex = 83;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(21, 96);
+            this.label2.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Location = new System.Drawing.Point(11, 147);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(104, 13);
+            this.label2.Size = new System.Drawing.Size(141, 22);
             this.label2.TabIndex = 82;
             this.label2.Tag = "513";
             this.label2.Text = "Categoria Proveedor";
             // 
             // txtNombreCli
             // 
-            this.txtNombreCli.Location = new System.Drawing.Point(22, 70);
+            this.txtNombreCli.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtNombreCli.Location = new System.Drawing.Point(15, 108);
+            this.txtNombreCli.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtNombreCli.Name = "txtNombreCli";
-            this.txtNombreCli.Size = new System.Drawing.Size(199, 20);
+            this.txtNombreCli.Size = new System.Drawing.Size(299, 27);
             this.txtNombreCli.TabIndex = 81;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(20, 54);
+            this.label1.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(11, 82);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(96, 13);
+            this.label1.Size = new System.Drawing.Size(132, 22);
             this.label1.TabIndex = 80;
             this.label1.Tag = "512";
             this.label1.Text = "Nombre Proveedor";
             // 
             // txtDNI
             // 
-            this.txtDNI.Location = new System.Drawing.Point(22, 25);
+            this.txtDNI.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtDNI.Location = new System.Drawing.Point(15, 45);
+            this.txtDNI.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtDNI.Name = "txtDNI";
-            this.txtDNI.Size = new System.Drawing.Size(199, 20);
+            this.txtDNI.Size = new System.Drawing.Size(299, 27);
             this.txtDNI.TabIndex = 79;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(20, 9);
+            this.label3.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(11, 19);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(92, 13);
+            this.label3.Size = new System.Drawing.Size(125, 22);
             this.label3.TabIndex = 78;
             this.label3.Tag = "511";
             this.label3.Text = "Codigo Proveedor";
             // 
             // button2
             // 
-            this.button2.Location = new System.Drawing.Point(120, 138);
+            this.button2.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button2.Location = new System.Drawing.Point(41, 208);
+            this.button2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(103, 31);
+            this.button2.Size = new System.Drawing.Size(238, 38);
             this.button2.TabIndex = 77;
             this.button2.Tag = "515";
             this.button2.Text = "Buscar Proveedor";
@@ -253,9 +293,11 @@
             // 
             // btn_alta
             // 
-            this.btn_alta.Location = new System.Drawing.Point(122, 370);
+            this.btn_alta.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btn_alta.Location = new System.Drawing.Point(167, 560);
+            this.btn_alta.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btn_alta.Name = "btn_alta";
-            this.btn_alta.Size = new System.Drawing.Size(103, 31);
+            this.btn_alta.Size = new System.Drawing.Size(146, 38);
             this.btn_alta.TabIndex = 76;
             this.btn_alta.Tag = "521";
             this.btn_alta.Text = "Agregar Producto";
@@ -267,10 +309,12 @@
             this.dataGridView2.AllowUserToAddRows = false;
             this.dataGridView2.AllowUserToDeleteRows = false;
             this.dataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView2.Location = new System.Drawing.Point(249, 228);
+            this.dataGridView2.Location = new System.Drawing.Point(382, 329);
+            this.dataGridView2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dataGridView2.Name = "dataGridView2";
             this.dataGridView2.ReadOnly = true;
-            this.dataGridView2.Size = new System.Drawing.Size(537, 184);
+            this.dataGridView2.RowHeadersWidth = 51;
+            this.dataGridView2.Size = new System.Drawing.Size(716, 317);
             this.dataGridView2.TabIndex = 75;
             this.dataGridView2.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView2_CellClick);
             // 
@@ -279,18 +323,20 @@
             this.dataGridView1.AllowUserToAddRows = false;
             this.dataGridView1.AllowUserToDeleteRows = false;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(249, 25);
+            this.dataGridView1.Location = new System.Drawing.Point(382, 45);
+            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.ReadOnly = true;
-            this.dataGridView1.Size = new System.Drawing.Size(537, 184);
+            this.dataGridView1.RowHeadersWidth = 51;
+            this.dataGridView1.Size = new System.Drawing.Size(716, 226);
             this.dataGridView1.TabIndex = 74;
             this.dataGridView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
             // 
             // frm_Compra
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(1144, 672);
             this.Controls.Add(this.button5);
             this.Controls.Add(this.button4);
             this.Controls.Add(this.button3);
@@ -315,6 +361,7 @@
             this.Controls.Add(this.btn_alta);
             this.Controls.Add(this.dataGridView2);
             this.Controls.Add(this.dataGridView1);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "frm_Compra";
             this.Text = "frm_Compra";
             this.Load += new System.EventHandler(this.frm_Compra_Load);

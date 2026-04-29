@@ -15,8 +15,6 @@ namespace BE_H
         {  // nombre para crear un nuevo componente
 
             _hijos = new List<Componente>(); // instanciar la lista de hijos, para cuando creamos un nuevo directorio podemos acceder y manipular
-
-
         }
 
         public override void AgregarHijo(Componente c)

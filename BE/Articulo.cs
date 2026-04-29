@@ -11,20 +11,12 @@ namespace BE_H
 
 		public static List<Producto> Productos = new List<Producto>();
 
-		private DateTime Fecha_De_Vencimiento;
+		private string Modelo;
 
-		public DateTime fecha_de_vencimiento
+		public string modelo
 		{
-			get { return Fecha_De_Vencimiento; }
-			set { Fecha_De_Vencimiento = value; }
-		}
-
-		private string Marca;
-
-		public string marca
-		{
-			get { return Marca; }
-			set { Marca = value; }
+			get { return Modelo; }
+			set { Modelo = value; }
 		}
 
 

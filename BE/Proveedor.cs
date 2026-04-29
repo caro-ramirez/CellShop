@@ -32,7 +32,5 @@ namespace BE_H
 			get { return p_Categoria; }
 			set { p_Categoria = value; }
 		}
-
-
 	}
 }

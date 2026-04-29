@@ -18,8 +18,5 @@ namespace BE_H
 			get { return Cat_Nombre; }
 			set { Cat_Nombre = value; }
 		}
-
-
-
 	}
 }

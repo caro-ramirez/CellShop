@@ -8,7 +8,6 @@ namespace BE_H
 {
     public class Detalle_Pedido
     {
-
 		private string Estado;
 
 		public string estado
@@ -37,10 +36,7 @@ namespace BE_H
 				}
 
 			}
-
 			return pedido;
-		
 		}
-
 	}
 }

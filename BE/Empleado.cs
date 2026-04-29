@@ -57,14 +57,10 @@ namespace BE_H
 
                 if (num == cliente.c_dni)
                 {
-
                     clienteEncontrado = cliente;
-
                 }
             }
-
             return clienteEncontrado;
-
         }
 
         private string Username;
@@ -115,7 +111,5 @@ namespace BE_H
             get { return Idioma; }
             set { Idioma = value; }
         }
-
-
     }
 }

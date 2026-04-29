@@ -199,8 +199,10 @@ namespace CellShop
         private void altaToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             frm_Carrito frm = new frm_Carrito();
-            frm.StartPosition = FormStartPosition.CenterParent;
-            frm.ShowDialog();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
+            frm.Show();
         }
 
         private void gestionGeneralToolStripMenuItem_Click(object sender, EventArgs e)
