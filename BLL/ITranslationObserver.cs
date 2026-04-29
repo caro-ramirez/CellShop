@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace BLL_H
+{
+    public interface ITranslationObserver 
+    {
+        void OnMenuTranslated(string language, MenuStrip translatedMenuStrip);
+    }
+}

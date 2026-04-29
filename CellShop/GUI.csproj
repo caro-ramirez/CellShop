@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B405350A-8B1B-48FC-B0B9-B15FB6E3E3DA}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>CellShop</RootNamespace>
+    <AssemblyName>CellShop</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>packages\BouncyCastle.Cryptography.2.6.2\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.5, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>packages\iTextSharp.5.5.13.5\lib\net461\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Bcl.AsyncInterfaces.8.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=8.0.0.2, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Extensions.DependencyInjection.Abstractions.8.0.2\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=8.0.0.3, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Extensions.Logging.Abstractions.8.0.3\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp, Version=6.2.4.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>packages\PDFsharp.6.2.4\lib\netstandard2.0\PdfSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp.BarCodes, Version=6.2.4.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>packages\PDFsharp.6.2.4\lib\netstandard2.0\PdfSharp.BarCodes.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp.Charting, Version=6.2.4.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>packages\PDFsharp.6.2.4\lib\netstandard2.0\PdfSharp.Charting.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp.Cryptography, Version=6.2.4.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>packages\PDFsharp.6.2.4\lib\netstandard2.0\PdfSharp.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp.Quality, Version=6.2.4.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>packages\PDFsharp.6.2.4\lib\netstandard2.0\PdfSharp.Quality.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp.Shared, Version=6.2.4.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>packages\PDFsharp.6.2.4\lib\netstandard2.0\PdfSharp.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp.Snippets, Version=6.2.4.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>packages\PDFsharp.6.2.4\lib\netstandard2.0\PdfSharp.Snippets.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp.System, Version=6.2.4.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>packages\PDFsharp.6.2.4\lib\netstandard2.0\PdfSharp.System.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp.WPFonts, Version=6.2.4.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>packages\PDFsharp.6.2.4\lib\netstandard2.0\PdfSharp.WPFonts.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.Cryptography.Pkcs, Version=8.0.0.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Security.Cryptography.Pkcs.8.0.1\lib\net462\System.Security.Cryptography.Pkcs.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CargarIdioma.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CargarIdioma.Designer.cs">
+      <DependentUpon>CargarIdioma.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormObserverWraper.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormObserverWraper.Designer.cs">
+      <DependentUpon>FormObserverWraper.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_AltaUsuario.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_AltaUsuario.Designer.cs">
+      <DependentUpon>frm_AltaUsuario.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_Bitacora.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_Bitacora.Designer.cs">
+      <DependentUpon>frm_Bitacora.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_BitacoraCambios.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_BitacoraCambios.Designer.cs">
+      <DependentUpon>frm_BitacoraCambios.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_CambiarClave.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_CambiarClave.Designer.cs">
+      <DependentUpon>frm_CambiarClave.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_Carrito.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_Carrito.Designer.cs">
+      <DependentUpon>frm_Carrito.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_Clientes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_Clientes.Designer.cs">
+      <DependentUpon>frm_Clientes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_Compra.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_Compra.Designer.cs">
+      <DependentUpon>frm_Compra.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_Desbloqueo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_Desbloqueo.Designer.cs">
+      <DependentUpon>frm_Desbloqueo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_DV.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_DV.Designer.cs">
+      <DependentUpon>frm_DV.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_DV_Start.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_DV_Start.Designer.cs">
+      <DependentUpon>frm_DV_Start.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_Facturar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_Facturar.Designer.cs">
+      <DependentUpon>frm_Facturar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_FacturasProveedor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_FacturasProveedor.Designer.cs">
+      <DependentUpon>frm_FacturasProveedor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_GestionRoles.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_GestionRoles.Designer.cs">
+      <DependentUpon>frm_GestionRoles.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_Login.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_Login.Designer.cs">
+      <DependentUpon>frm_Login.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_Menu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_Menu.Designer.cs">
+      <DependentUpon>frm_Menu.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_Productos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_Productos.Designer.cs">
+      <DependentUpon>frm_Productos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_Proveedores.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_Proveedores.Designer.cs">
+      <DependentUpon>frm_Proveedores.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_Reporte1_Ventas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_Reporte1_Ventas.Designer.cs">
+      <DependentUpon>frm_Reporte1_Ventas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_Reporte_Compras.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_Reporte_Compras.Designer.cs">
+      <DependentUpon>frm_Reporte_Compras.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_Respaldo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_Respaldo.Designer.cs">
+      <DependentUpon>frm_Respaldo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_Serializar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_Serializar.Designer.cs">
+      <DependentUpon>frm_Serializar.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ModificarIdioma.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ModificarIdioma.Designer.cs">
+      <DependentUpon>ModificarIdioma.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="CargarIdioma.resx">
+      <DependentUpon>CargarIdioma.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormObserverWraper.resx">
+      <DependentUpon>FormObserverWraper.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_AltaUsuario.resx">
+      <DependentUpon>frm_AltaUsuario.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_Bitacora.resx">
+      <DependentUpon>frm_Bitacora.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_BitacoraCambios.resx">
+      <DependentUpon>frm_BitacoraCambios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_CambiarClave.resx">
+      <DependentUpon>frm_CambiarClave.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_Carrito.resx">
+      <DependentUpon>frm_Carrito.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_Clientes.resx">
+      <DependentUpon>frm_Clientes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_Compra.resx">
+      <DependentUpon>frm_Compra.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_Desbloqueo.resx">
+      <DependentUpon>frm_Desbloqueo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_DV.resx">
+      <DependentUpon>frm_DV.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_DV_Start.resx">
+      <DependentUpon>frm_DV_Start.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_Facturar.resx">
+      <DependentUpon>frm_Facturar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_FacturasProveedor.resx">
+      <DependentUpon>frm_FacturasProveedor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_GestionRoles.resx">
+      <DependentUpon>frm_GestionRoles.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_Login.resx">
+      <DependentUpon>frm_Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_Menu.resx">
+      <DependentUpon>frm_Menu.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_Productos.resx">
+      <DependentUpon>frm_Productos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_Proveedores.resx">
+      <DependentUpon>frm_Proveedores.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_Reporte1_Ventas.resx">
+      <DependentUpon>frm_Reporte1_Ventas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_Reporte_Compras.resx">
+      <DependentUpon>frm_Reporte_Compras.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_Respaldo.resx">
+      <DependentUpon>frm_Respaldo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_Serializar.resx">
+      <DependentUpon>frm_Serializar.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ModificarIdioma.resx">
+      <DependentUpon>ModificarIdioma.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BE\BE_H.csproj">
+      <Project>{7703c933-e9a4-48c6-b46e-254346d5d7c4}</Project>
+      <Name>BE_H</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\BLL\BLL_H.csproj">
+      <Project>{546a835b-b007-49f8-b6bc-f6e28b698bb2}</Project>
+      <Name>BLL_H</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Services\Services.csproj">
+      <Project>{2fb24137-374e-4b51-a807-6f87e75ba4eb}</Project>
+      <Name>Services</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
