@@ -13,7 +13,7 @@ namespace BLL_H
     public class Login
     {
         DAL_H.MP_BITACORA mp_bitacora = new DAL_H.MP_BITACORA();
-        BE_H.BITACORA bitacora = new BE_H.BITACORA();
+        //BE_H.BITACORA bitacora = new BE_H.BITACORA();
        
         public List<Services.Usuario> Listar() { 
         
@@ -25,7 +25,7 @@ namespace BLL_H
 
         public int Loguear(Services.Usuario usuario) {
 
-
+            BE_H.BITACORA bitacora = new BITACORA();
             DAL_H.MP_LOGIN mp = new DAL_H.MP_LOGIN();
 
             int res = mp.LogUser(usuario);

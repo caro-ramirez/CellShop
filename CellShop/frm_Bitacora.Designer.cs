@@ -47,7 +47,7 @@
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Location = new System.Drawing.Point(27, 31);
-            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.Size = new System.Drawing.Size(845, 485);
@@ -55,33 +55,39 @@
             // 
             // button1
             // 
-            this.button1.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(106)))), ((int)(((byte)(156)))), ((int)(((byte)(207)))));
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.button1.Location = new System.Drawing.Point(985, 375);
-            this.button1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button1.Margin = new System.Windows.Forms.Padding(4);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(193, 43);
             this.button1.TabIndex = 1;
             this.button1.Text = "Filtrar";
-            this.button1.UseVisualStyleBackColor = true;
+            this.button1.UseVisualStyleBackColor = false;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // button2
             // 
-            this.button2.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(106)))), ((int)(((byte)(156)))), ((int)(((byte)(207)))));
+            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button2.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button2.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.button2.Location = new System.Drawing.Point(985, 426);
-            this.button2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button2.Margin = new System.Windows.Forms.Padding(4);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(193, 43);
             this.button2.TabIndex = 2;
             this.button2.Text = "Limpiar Filtros";
-            this.button2.UseVisualStyleBackColor = true;
+            this.button2.UseVisualStyleBackColor = false;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
             // txtUsuario
             // 
             this.txtUsuario.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtUsuario.Location = new System.Drawing.Point(884, 52);
-            this.txtUsuario.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtUsuario.Margin = new System.Windows.Forms.Padding(4);
             this.txtUsuario.Name = "txtUsuario";
             this.txtUsuario.Size = new System.Drawing.Size(353, 27);
             this.txtUsuario.TabIndex = 3;
@@ -112,7 +118,7 @@
             // 
             this.txtAccion.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtAccion.Location = new System.Drawing.Point(884, 119);
-            this.txtAccion.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtAccion.Margin = new System.Windows.Forms.Padding(4);
             this.txtAccion.Name = "txtAccion";
             this.txtAccion.Size = new System.Drawing.Size(353, 27);
             this.txtAccion.TabIndex = 5;
@@ -121,7 +127,7 @@
             // 
             this.dateTimePickerFechaInicial.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dateTimePickerFechaInicial.Location = new System.Drawing.Point(884, 198);
-            this.dateTimePickerFechaInicial.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dateTimePickerFechaInicial.Margin = new System.Windows.Forms.Padding(4);
             this.dateTimePickerFechaInicial.Name = "dateTimePickerFechaInicial";
             this.dateTimePickerFechaInicial.Size = new System.Drawing.Size(280, 27);
             this.dateTimePickerFechaInicial.TabIndex = 7;
@@ -142,7 +148,7 @@
             this.chkFiltrarHorario.AutoSize = true;
             this.chkFiltrarHorario.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkFiltrarHorario.Location = new System.Drawing.Point(884, 331);
-            this.chkFiltrarHorario.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.chkFiltrarHorario.Margin = new System.Windows.Forms.Padding(4);
             this.chkFiltrarHorario.Name = "chkFiltrarHorario";
             this.chkFiltrarHorario.Size = new System.Drawing.Size(136, 26);
             this.chkFiltrarHorario.TabIndex = 9;
@@ -165,7 +171,7 @@
             // 
             this.dateTimePickerFechaFinal.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dateTimePickerFechaFinal.Location = new System.Drawing.Point(884, 270);
-            this.dateTimePickerFechaFinal.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dateTimePickerFechaFinal.Margin = new System.Windows.Forms.Padding(4);
             this.dateTimePickerFechaFinal.Name = "dateTimePickerFechaFinal";
             this.dateTimePickerFechaFinal.Size = new System.Drawing.Size(280, 27);
             this.dateTimePickerFechaFinal.TabIndex = 10;
@@ -187,7 +193,7 @@
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.dataGridView1);
-            this.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.Margin = new System.Windows.Forms.Padding(5);
             this.Name = "frm_Bitacora";
             this.Text = "frm_Bitacora";
             this.Load += new System.EventHandler(this.frm_Bitacora_Load);

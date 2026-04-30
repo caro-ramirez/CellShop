@@ -17,6 +17,5 @@ namespace BLL_H
 
             mp.Insertar(compra);
         }
-
     }
 }

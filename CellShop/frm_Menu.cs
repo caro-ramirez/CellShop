@@ -334,53 +334,65 @@ namespace CellShop
         private void crearModificarToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frm_AltaUsuario frm = new frm_AltaUsuario();
-            frm.StartPosition = FormStartPosition.CenterParent;
-            frm.ShowDialog();
-
-
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
+            frm.Show();
         }
 
         private void desbloquearToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
             frm_Desbloqueo frm = new frm_Desbloqueo();
-            frm.StartPosition = FormStartPosition.CenterParent;
-            frm.ShowDialog();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
+            frm.Show();
         }
 
         private void productosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frm_Productos frm = new frm_Productos();
-            frm.StartPosition = FormStartPosition.CenterParent;
-            frm.ShowDialog();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
+            frm.Show();
         }
 
         private void clientesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frm_Clientes frm = new frm_Clientes();
-            frm.StartPosition = FormStartPosition.CenterParent;
-            frm.ShowDialog();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
+            frm.Show();
         }
 
         private void proveedoresToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frm_Proveedores frm = new frm_Proveedores();
-            frm.StartPosition = FormStartPosition.CenterParent;
-            frm.ShowDialog();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
+            frm.Show();
         }
 
         private void facturarToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frm_Facturar frm = new frm_Facturar();
-            frm.StartPosition = FormStartPosition.CenterParent;
-            frm.ShowDialog();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
+            frm.Show();
         }
 
         private void gestionPermisosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frm_GestionRoles frm = new frm_GestionRoles();
-            frm.StartPosition = FormStartPosition.CenterParent;
-            frm.ShowDialog();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
+            frm.Show();
         }
 
         private void frm_Menu_VisibleChanged(object sender, EventArgs e)
@@ -409,12 +421,18 @@ namespace CellShop
         private void cargarIdiomaToolStripMenuItem_Click(object sender, EventArgs e)
         {
             CargarIdioma frm = new CargarIdioma();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
             frm.Show();
         }
 
         private void modificarIdiomaToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ModificarIdioma frm = new ModificarIdioma();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
             frm.Show();
         }
 
@@ -431,34 +449,46 @@ namespace CellShop
         private void verBitacoraToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frm_Bitacora frm = new frm_Bitacora();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
             frm.Show();
         }
 
         private void rep1ToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frm_Reporte1_Ventas frm = new frm_Reporte1_Ventas();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
             frm.Show();
         }
 
         private void facturasRecibidasToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frm_FacturasProveedor frm = new frm_FacturasProveedor();
-            frm.StartPosition = FormStartPosition.CenterParent;
-            frm.ShowDialog();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
+            frm.Show();
         }
 
         private void respaldosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frm_Respaldo frm = new frm_Respaldo();
-            frm.StartPosition = FormStartPosition.CenterParent;
-            frm.ShowDialog();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
+            frm.Show();
         }
 
         private void dVToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frm_DV frm = new frm_DV();
-            frm.StartPosition = FormStartPosition.CenterParent;
-            frm.ShowDialog();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
+            frm.Show();
         }
 
         private void rep3ToolStripMenuItem_Click(object sender, EventArgs e)
@@ -469,23 +499,29 @@ namespace CellShop
         private void rep2ToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frm_Reporte_Compras frm = new frm_Reporte_Compras();
-            frm.StartPosition=FormStartPosition.CenterParent;
-            frm.ShowDialog();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
+            frm.Show();
         }
 
         private void serializarToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frm_Serializar frm = new frm_Serializar();
-            frm.StartPosition=FormStartPosition.CenterParent;
-            frm.ShowDialog();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
+            frm.Show();
         }
 
         private void bitacoraCambiosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frm_BitacoraCambios frm = new frm_BitacoraCambios();
-            frm.StartPosition=FormStartPosition.CenterParent;
-            frm.ShowDialog();
-            
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
+            frm.Show();
+
         }
     }
 }
