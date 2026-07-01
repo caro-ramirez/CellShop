@@ -20,6 +20,9 @@ namespace Services
             set
             {
                 this._idioma = value;
+                
+                this.RecargarTraduccionesPreNotify();
+               
                 this.Notify();
             }
         }
@@ -28,6 +31,11 @@ namespace Services
         {
             base.Attach(observador);
             if (observador != null) observador.Update(this);
+        }
+
+        protected virtual void RecargarTraduccionesPreNotify()
+        {
+            // Queda vacío intencionalmente
         }
 
 

@@ -12,6 +12,7 @@ namespace BLL_H
     {
         private static IdiomaService idiomaService;
         private static List<Idioma> _idiomas;
+        private List<IdiomaControl> _traduccionesCacheadas = new List<IdiomaControl>();
 
 
         public static IdiomaService GetInstance
@@ -51,15 +52,27 @@ namespace BLL_H
 
         public string GetTraduccion(string tag)
         {
-            BLLIdioma bllidioma = new BLLIdioma();
-
-            List<IdiomaControl> listaTraducciones = bllidioma.RetornarTraducciones(this.Idioma.NombreIdioma);
-            if (listaTraducciones != null && listaTraducciones.Any(t => t.CodControl == tag))
+            if (_traduccionesCacheadas != null && _traduccionesCacheadas.Any(t => t.CodControl == tag))
             {
-                var idiomaTag = listaTraducciones.FirstOrDefault(t => t.CodControl == tag);
+                var idiomaTag = _traduccionesCacheadas.FirstOrDefault(t => t.CodControl == tag);
                 return idiomaTag.Traduccion;
             }
             return null;
+        }
+        public void RecargarDiccionarioDeTraducciones()
+        {
+            BLLIdioma bllidioma = new BLLIdioma();
+            // Vamos a la base de datos UNA SOLA VEZ y nos guardamos todo el diccionario en la RAM
+            _traduccionesCacheadas = bllidioma.RetornarTraducciones(this.Idioma.NombreIdioma);
+        }
+
+        protected override void RecargarTraduccionesPreNotify()
+        {
+            if (this.Idioma != null)
+            {
+                BLLIdioma bllidioma = new BLLIdioma();
+                _traduccionesCacheadas = bllidioma.RetornarTraducciones(this.Idioma.NombreIdioma);
+            }
         }
     }
 }

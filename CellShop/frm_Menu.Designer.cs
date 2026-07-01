@@ -119,6 +119,7 @@ namespace CellShop
             this.menuStrip1.Size = new System.Drawing.Size(1067, 30);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
+            this.menuStrip1.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.menuStrip1_ItemClicked);
             // 
             // loginToolStripMenuItem
             // 
@@ -134,7 +135,7 @@ namespace CellShop
             // iniciarSesionToolStripMenuItem
             // 
             this.iniciarSesionToolStripMenuItem.Name = "iniciarSesionToolStripMenuItem";
-            this.iniciarSesionToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.iniciarSesionToolStripMenuItem.Size = new System.Drawing.Size(182, 26);
             this.iniciarSesionToolStripMenuItem.Tag = "11";
             this.iniciarSesionToolStripMenuItem.Text = "Iniciar Sesion";
             this.iniciarSesionToolStripMenuItem.Click += new System.EventHandler(this.iniciarSesionToolStripMenuItem_Click);
@@ -142,7 +143,7 @@ namespace CellShop
             // cerrarSesionToolStripMenuItem
             // 
             this.cerrarSesionToolStripMenuItem.Name = "cerrarSesionToolStripMenuItem";
-            this.cerrarSesionToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.cerrarSesionToolStripMenuItem.Size = new System.Drawing.Size(182, 26);
             this.cerrarSesionToolStripMenuItem.Tag = "12";
             this.cerrarSesionToolStripMenuItem.Text = "Cerrar Sesion";
             this.cerrarSesionToolStripMenuItem.Click += new System.EventHandler(this.cerrarSesionToolStripMenuItem_Click);
@@ -342,7 +343,7 @@ namespace CellShop
             // medicoClinicoToolStripMenuItem
             // 
             this.medicoClinicoToolStripMenuItem.Name = "medicoClinicoToolStripMenuItem";
-            this.medicoClinicoToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.medicoClinicoToolStripMenuItem.Size = new System.Drawing.Size(210, 26);
             this.medicoClinicoToolStripMenuItem.Tag = "61";
             this.medicoClinicoToolStripMenuItem.Text = "Orden de Compra";
             this.medicoClinicoToolStripMenuItem.Click += new System.EventHandler(this.medicoClinicoToolStripMenuItem_Click);
@@ -350,7 +351,7 @@ namespace CellShop
             // facturasRecibidasToolStripMenuItem
             // 
             this.facturasRecibidasToolStripMenuItem.Name = "facturasRecibidasToolStripMenuItem";
-            this.facturasRecibidasToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.facturasRecibidasToolStripMenuItem.Size = new System.Drawing.Size(210, 26);
             this.facturasRecibidasToolStripMenuItem.Text = "Comprar";
             this.facturasRecibidasToolStripMenuItem.Click += new System.EventHandler(this.facturasRecibidasToolStripMenuItem_Click);
             // 

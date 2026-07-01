@@ -225,16 +225,17 @@ namespace DAL_H
                 {
                     comando.Connection = conexion;
                     comando.Parameters.AddWithValue("@idioma", idioma);
-                    comando.CommandText = $"delete from Idioma where Idioma.Idioma=@idioma";
                     comando.CommandType = CommandType.Text;
-                    comando.ExecuteNonQuery();
+
+                    // 1. Borramos primero los registros hijos en la tabla intermedia
+                    comando.CommandText = "delete from IdiomaControl where CodIdioma=@idioma";
                     comando.ExecuteNonQuery();
 
+                    // 2. Ahora que no hay conflictos de FK, borramos el registro padre de forma segura
+                    comando.CommandText = "delete from Idioma where Idioma=@idioma";
+                    comando.ExecuteNonQuery();
                 }
             }
         }
-
-
-
     }
 }

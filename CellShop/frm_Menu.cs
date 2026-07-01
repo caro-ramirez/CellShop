@@ -287,49 +287,48 @@ namespace CellShop
         {
             foreach (ToolStripMenuItem item in menuStrip1.Items)
             {
+                if (item.Tag == null) continue;
+
+                string tagStr = item.Tag.ToString();
 
                 foreach (string mostrar in listaNombres)
                 {
-
-                    if (item.Tag.ToString() == mostrar)
+                    if (tagStr == mostrar)
                     {
-
                         item.Enabled = false;
                     }
-                     
-                    if ( int.Parse(item.Tag.ToString()) == 1) {
 
-                        item.Enabled = true;
-
+                    int codigoTag;
+                    if (int.TryParse(tagStr, out codigoTag))
+                    {
+                        if (codigoTag == 1)
+                        {
+                            item.Enabled = true;
+                        }
                     }
                 }
-
-
             }
 
-            if (SessionManager.GetInstance == null)
+            if (SessionManager.GetInstance.Usuario == null)
             {
-                MessageBox.Show("Sesion no iniciada");
-              
+                MessageBox.Show("Sesión no iniciada");
             }
             else
             {
-                
-
                 BLL_H.Login login = new BLL_H.Login();
 
                 login.cierroSesion(Program.usuariox);
 
-
                 SessionManager.Logout();
-                MessageBox.Show("Se cerró la sesion");
+
+                MessageBox.Show("Se cerró la sesión correctamente.");
+
                 this.Close();
                 frm_Login frm = new frm_Login();
                 frm.Show();
             }
-
-
         }
+
 
         private void crearModificarToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -521,6 +520,11 @@ namespace CellShop
             frm.WindowState = FormWindowState.Maximized;
             frm.Text = "";
             frm.Show();
+
+        }
+
+        private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
 
         }
     }
