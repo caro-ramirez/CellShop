@@ -23,18 +23,7 @@ namespace Services
         {
             get
             {
-                if (_session == null)
-                {
-                    _session = null;
-
-                    return _session;
-                }
-                else
-                {
-                    return _session;
-                }
-
-                // throw new Exception("Session no iniciada");
+                return _session;
             }
 
         }

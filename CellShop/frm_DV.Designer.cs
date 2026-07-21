@@ -72,6 +72,7 @@
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(171, 48);
             this.button1.TabIndex = 1;
+            this.button1.Tag = "DV_BTN_ACTUALIZAR_DV";
             this.button1.Text = "Actualizar DV";
             this.button1.UseVisualStyleBackColor = false;
             this.button1.Click += new System.EventHandler(this.button1_Click);
@@ -87,6 +88,7 @@
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(182, 40);
             this.button2.TabIndex = 3;
+            this.button2.Tag = "DV_BTN_ACTUALIZAR_TABLA";
             this.button2.Text = "Actualizar Tabla";
             this.button2.UseVisualStyleBackColor = false;
             this.button2.Click += new System.EventHandler(this.button2_Click);
@@ -100,6 +102,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(133, 22);
             this.label1.TabIndex = 4;
+            this.label1.Tag = "DV_LBL_VALORES_TABLA";
             this.label1.Text = "Valores de la Tabla";
             // 
             // label2
@@ -111,6 +114,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(171, 22);
             this.label2.TabIndex = 5;
+            this.label2.Tag = "DV_LBL_BDD";
             this.label2.Text = "Digitos Verificadores BDD";
             // 
             // txtResultado
@@ -145,6 +149,7 @@
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(155, 48);
             this.button3.TabIndex = 8;
+            this.button3.Tag = "DV_BTN_OBTENER_TABLA";
             this.button3.Text = "Obtener Tabla";
             this.button3.UseVisualStyleBackColor = false;
             this.button3.Click += new System.EventHandler(this.button3_Click);
@@ -179,6 +184,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(195, 22);
             this.label3.TabIndex = 12;
+            this.label3.Tag = "DV_LBL_ACTUALES";
             this.label3.Text = "Digitos Verificadores Actuales";
             // 
             // button4
@@ -192,6 +198,7 @@
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(182, 40);
             this.button4.TabIndex = 11;
+            this.button4.Tag = "DV_BTN_AGREGAR_DV";
             this.button4.Text = "Agregar DV";
             this.button4.UseVisualStyleBackColor = false;
             this.button4.Click += new System.EventHandler(this.button4_Click);
@@ -215,6 +222,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(104, 22);
             this.label4.TabIndex = 16;
+            this.label4.Tag = "DV_COMPROBACION";
             this.label4.Text = "Comprobación";
             // 
             // button5
@@ -228,6 +236,7 @@
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(182, 40);
             this.button5.TabIndex = 15;
+            this.button5.Tag = "DV_BTN_COMPROBAR";
             this.button5.Text = "Comprobar DV";
             this.button5.UseVisualStyleBackColor = false;
             this.button5.Click += new System.EventHandler(this.button5_Click);

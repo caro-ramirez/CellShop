@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -14,19 +15,15 @@ namespace CellShop
 {
     public partial class frm_GestionRoles : FormObserverWraper
     {
-        Componente archivo1 = new Permiso("archivo1", 1);
-        Componente dir1 = new Directorio("dir 1", 1);
-        Componente root = new Directorio("Root", 1); // Jerarquia General
-        TreeNode rootNode = new TreeNode("Jerarquia de Roles y Permisos");
         Usuario user = new Usuario();
 
         public frm_GestionRoles()
         {
             InitializeComponent();
         }
-        
+
         BLL_H.GestionPermisos gestor = new BLL_H.GestionPermisos();
-       
+
         private void frm_GestionRoles_Load(object sender, EventArgs e)
         {
 
@@ -92,12 +89,11 @@ namespace CellShop
             //CargarPermisos(); //migrar a bll y a dal
             Listar();
             ListarTreeNodes();
-            //treeView1.Nodes.Clear();  
-            //treeView1.Nodes.Add(gestor.ListarNodos());
-            //treeView1.ExpandAll();
+            CargarComboRolPadre();
         }
 
-        void ListarTreeNodes() {
+        void ListarTreeNodes()
+        {
 
             treeView1.Nodes.Clear();
             treeView1.Nodes.Add(gestor.ListarNodos());
@@ -105,27 +101,41 @@ namespace CellShop
 
         }
 
-        void ListarJerarquia() {
-            TreeNode nod = gestor.ListarNodos();
+        /// <summary>
+        /// T04 - Jerarquia de Roles: carga el combo de "Rol padre" con los roles
+        /// existentes, para poder crear un Rol que cuelgue de otro Rol.
+        /// </summary>
+        void CargarComboRolPadre()
+        {
+            var roles = gestor.CargarRoles()
+                .Select(r => new { r.IDRol, r.NombrePermiso })
+                .ToList();
 
-            nod.Nodes.Clear();
-            treeView1.Nodes.Clear(); // Limpiar los nodos existentes en el TreeView
-            treeView1.Nodes.Add(nod);
+            roles.Insert(0, new { IDRol = 0, NombrePermiso = "(Ninguno - rol de nivel superior)" });
 
-            if (root is Directorio rootDirectory)
-            {
+            cmbRolPadre.DataSource = null;
+            cmbRolPadre.DataSource = roles;
+            cmbRolPadre.DisplayMember = "NombrePermiso";
+            cmbRolPadre.ValueMember = "IDRol";
 
-                foreach (Componente child in rootDirectory.ObtenerHijos())
-                {
+            // T04 - mismo listado de roles reales, ahora tambien para elegir
+            // que Rol asignarle a un Usuario (reemplaza el textbox libre).
+            var rolesParaUsuario = gestor.CargarRoles()
+                .Select(r => new { r.IDRol, r.NombrePermiso })
+                .ToList();
 
-                    gestor.AddRoles(rootNode, child);
-
-                }
-            }
-
-            treeView1.ExpandAll();        
+            cmbUserRol.DataSource = null;
+            cmbUserRol.DataSource = rolesParaUsuario;
+            cmbUserRol.DisplayMember = "NombrePermiso";
+            cmbUserRol.ValueMember = "IDRol";
         }
-        void Listar() {
+
+        // ListarJerarquia() se elimino: operaba sobre un Directorio local ("root")
+        // que nunca se poblaba desde la BD, por lo que siempre armaba un arbol vacio.
+        // La construccion real y recursiva del arbol ahora vive en
+        // GestionPermisos.ListarNodos() (ver ListarTreeNodes() mas abajo).
+        void Listar()
+        {
 
             /*********Listar Permisos*********///
 
@@ -223,12 +233,82 @@ namespace CellShop
 
         private void button1_Click_1(object sender, EventArgs e)
         {
-            Directorio dir = new Directorio(txtRol.Text, int.Parse(txtIDRol.Text));
+            if (string.IsNullOrWhiteSpace(txtRol.Text) || string.IsNullOrWhiteSpace(txtIDRol.Text))
+            {
+                MessageBox.Show(Traductor.T("MSG_ROL_DATOS_INCOMPLETOS", "Ingresá un Nombre y un ID de Rol."));
+                return;
+            }
 
-            gestor.AgregarRol(dir);
-            
+            if (!int.TryParse(txtIDRol.Text, out int idRolNuevo))
+            {
+                MessageBox.Show(Traductor.T("MSG_ROL_ID_INVALIDO", "El ID de Rol debe ser un número."));
+                return;
+            }
+
+            Directorio dir = new Directorio(txtRol.Text.Trim(), idRolNuevo);
+
+            // T04 - si se eligio un Rol padre (distinto de "Ninguno" = 0), el
+            // nuevo Rol queda anidado dentro de ese otro Rol.
+            int idRolPadreSeleccionado = (int)cmbRolPadre.SelectedValue;
+            int? idRolPadre = idRolPadreSeleccionado == 0 ? (int?)null : idRolPadreSeleccionado;
+
+            // T06 - AgregarRol ahora devuelve el resultado de la insercion en BD:
+            // <= 0 significa que REGISTRAR_ROL rechazo el alta porque ya existe
+            // un Rol con ese ID o ese Nombre (ver validacion agregada en el SP).
+            int resultado = gestor.AgregarRol(dir, idRolPadre);
+
+            if (resultado > 0)
+            {
+                MessageBox.Show(Traductor.T("MSG_ROL_CREADO", "Rol creado con éxito"));
+            }
+            else
+            {
+                MessageBox.Show(Traductor.T("MSG_ROL_DUPLICADO", "Ya existe un Rol con ese ID o ese Nombre."));
+            }
+
             ListarTreeNodes();
             Listar();
+            CargarComboRolPadre();
+        }
+
+        /// <summary>
+        /// T04 - Cambia el Rol padre de un Rol que YA EXISTE. El rol a modificar
+        /// es el que se selecciono en la grilla de roles (dataGridRoles_CellClick
+        /// lo carga en txtAddRol); el nuevo padre es el elegido en cmbRolPadre.
+        /// </summary>
+        private void btnAsignarRolPadre_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtAddRol.Text))
+            {
+                MessageBox.Show("Primero seleccioná un Rol de la grilla (columna Rol).");
+                return;
+            }
+
+            int idRol = int.Parse(txtAddRol.Text);
+            int idRolPadreSeleccionado = (int)cmbRolPadre.SelectedValue;
+            int? idRolPadre = idRolPadreSeleccionado == 0 ? (int?)null : idRolPadreSeleccionado;
+
+            if (idRolPadre == idRol)
+            {
+                MessageBox.Show("Un rol no puede ser padre de si mismo.");
+                return;
+            }
+
+            try
+            {
+                gestor.AsignarRolPadre(idRol, idRolPadre);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "No se puede asignar ese Rol padre");
+                return;
+            }
+
+            ListarTreeNodes();
+            Listar();
+            CargarComboRolPadre();
+
+            MessageBox.Show(Traductor.T("MSG_ROL_ASIGNADO", "Rol asignado con éxito"));
         }
 
         private void button3_Click(object sender, EventArgs e)
@@ -266,7 +346,33 @@ namespace CellShop
             //    gestor.AgregarPermiso(selectedDirectory, selectedPermiso);
             //}
 
-            gestor.AgregarPermiso(int.Parse(txtAddRol.Text), int.Parse(txtAddPermiso.Text));
+            if (string.IsNullOrWhiteSpace(txtAddRol.Text) || string.IsNullOrWhiteSpace(txtAddPermiso.Text))
+            {
+                MessageBox.Show(Traductor.T("MSG_PERMISO_DATOS_INCOMPLETOS", "Seleccioná un Rol y un Permiso."));
+                return;
+            }
+
+            if (!int.TryParse(txtAddRol.Text, out int idRolPermiso) || !int.TryParse(txtAddPermiso.Text, out int idPermisoNuevo))
+            {
+                MessageBox.Show(Traductor.T("MSG_ROL_ID_INVALIDO", "El ID de Rol debe ser un número."));
+                return;
+            }
+
+            // T06 - AgregarPermiso ahora devuelve el resultado de la insercion en
+            // BD: <= 0 significa que AGREGAR_PERMISO rechazo la operacion porque
+            // ese Permiso ya estaba asignado a ese Rol (ver validacion agregada
+            // en el SP), o que el Rol/Permiso indicado no existe.
+            int resultado = gestor.AgregarPermiso(idRolPermiso, idPermisoNuevo);
+
+            if (resultado > 0)
+            {
+                MessageBox.Show(Traductor.T("MSG_PERMISO_ASIGNADO", "Permiso asignado con éxito"));
+            }
+            else
+            {
+                MessageBox.Show(Traductor.T("MSG_PERMISO_DUPLICADO", "Ese Permiso ya está asignado a ese Rol."));
+            }
+
             Listar();
             ListarTreeNodes();
 
@@ -284,7 +390,8 @@ namespace CellShop
 
                 DataGridViewCell cell = row.Cells[1];
 
-                if (cell != null) {
+                if (cell != null)
+                {
 
                     string idpermiso = cell.Value.ToString();
                     txtAddPermiso.Text = idpermiso;
@@ -331,11 +438,11 @@ namespace CellShop
             if (e.RowIndex >= 0) // Verificar que se haya seleccionado una fila válida
             {
                 DataGridViewRow row = dataGridRoles.Rows[e.RowIndex];
-               
+
                 // Obtener los valores de las celdas de la fila
                 string idrol = row.Cells[1].Value.ToString();
 
-              
+
 
                 // Asignar los valores a los campos de texto correspondientes
                 txtAddRol.Text = idrol;
@@ -354,7 +461,8 @@ namespace CellShop
         }
 
 
-        void CargarPermisos() {
+        void CargarPermisos()
+        {
 
             Random random = new Random();
 
@@ -371,11 +479,11 @@ namespace CellShop
 
         private void PermisoSimple1_Click(object sender, EventArgs e)
         {
-           
+
 
             //user.rolUser = int.Parse(textBox1.Text);
-            
-            
+
+
             //label10.Text = gestor.BuscarPermiso(user.rolUser);
 
             //dataGridView1.DataSource = null;
@@ -401,7 +509,10 @@ namespace CellShop
 
         private void button8_Click(object sender, EventArgs e)
         {
-            ListarJerarquia();
+            // ListarJerarquia() quedo obsoleto: operaba sobre un Directorio local
+            // ("root") que nunca se poblaba. ListarNodos() ahora arma el Composite
+            // correctamente y lo recorre con la funcion recursiva AddRoles.
+            ListarTreeNodes();
 
         }
 
@@ -444,18 +555,26 @@ namespace CellShop
 
         private void button1_Click_2(object sender, EventArgs e)
         {
+            if (cmbUserRol.SelectedValue == null || string.IsNullOrWhiteSpace(txtUsername.Text))
+            {
+                MessageBox.Show("Elegí un Rol del desplegable y un usuario (hacé clic en una fila de la grilla de usuarios).");
+                return;
+            }
+
             Usuario user = new Usuario();
             user.username = txtUsername.Text;
-            user.rolUser = int.Parse(txtUserRol.Text);
+            user.rolUser = (int)cmbUserRol.SelectedValue;
 
             int check = gestor.CambiarRolUsuario(user);
 
-            if (check == 1) {
-
-                MessageBox.Show("Rol asignado con éxito");
-            } else
+            if (check == 1)
             {
-                MessageBox.Show("Ocurrio un error");
+
+                MessageBox.Show(Traductor.T("MSG_ROL_ASIGNADO", "Rol asignado con éxito"));
+            }
+            else
+            {
+                MessageBox.Show(Traductor.T("MSG_ERROR_GENERICO", "Ocurrio un error"));
             }
 
             Listar();

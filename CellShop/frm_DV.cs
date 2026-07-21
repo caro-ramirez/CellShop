@@ -13,7 +13,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace CellShop
 {
-    public partial class frm_DV : Form
+    public partial class frm_DV : FormObserverWraper
     {
         List<(string Tabla, string Digito, string Fecha)> ListaDigitos = new List<(string Tabla, string Digito, string Fecha)>();
         List<(string Tabla, string Digito, string Fecha)> ListaDigitosMemoria = new List<(string Tabla, string Digito, string Fecha)>();
@@ -33,7 +33,8 @@ namespace CellShop
 
         }
 
-        void ListarDigitos() {
+        void ListarDigitos()
+        {
 
             dataGridView3.DataSource = null;
             dataGridView3.DataSource = bllAdmin.ListarTablas();
@@ -65,7 +66,7 @@ namespace CellShop
             dataGridView3.DataSource = null;
             ListarDigitos();
 
-           //dataGridView1.DataSource = bllAdmin.ListarProductos();
+            //dataGridView1.DataSource = bllAdmin.ListarProductos();
 
             comboBox1.DataSource = null;
             comboBox1.DataSource = bllAdmin.ListarTablas();
@@ -80,7 +81,7 @@ namespace CellShop
 
         private void button1_Click(object sender, EventArgs e)
         {
-             // Obtener todos los datos horizontales y verticales del DataGridView
+            // Obtener todos los datos horizontales y verticales del DataGridView
             StringBuilder datos = new StringBuilder();
 
             // Obtener datos horizontales (por fila)
@@ -106,14 +107,15 @@ namespace CellShop
 
             // Convertir a Base64
             string resultadoBase64 = ConvertToBase64(hash);
-            
+
             // Hacer algo con resultadoBase64, como mostrarlo en un TextBox, guardarlo en un archivo, etc.
             txtResultado.Text = resultadoBase64;
 
             bllAdmin.GuardarDV(valorSeleccionado, resultadoBase64, DateTime.Now.ToString());
         }
 
-        void CalcularDV() {
+        void CalcularDV()
+        {
             // Obtener todos los datos horizontales y verticales del DataGridView
             StringBuilder datos = new StringBuilder();
 
@@ -147,7 +149,8 @@ namespace CellShop
 
         }
 
-        void hacerDV() {
+        void hacerDV()
+        {
 
             // Obtener todos los datos horizontales y verticales del DataGridView
             StringBuilder datos = new StringBuilder();
@@ -205,7 +208,7 @@ namespace CellShop
 
         private void comboBox1_MouseClick(object sender, MouseEventArgs e)
         {
-           
+
         }
 
         private void button2_Click(object sender, EventArgs e)
@@ -310,7 +313,7 @@ namespace CellShop
 
             // Enlazar el DataTable al DataGridView
             dataGridView4.DataSource = dt;
-            dataGridView4.DataSource = diferencias.Select(d => new { d.Tabla, d.Diferencia}).ToList();
+            dataGridView4.DataSource = diferencias.Select(d => new { d.Tabla, d.Diferencia }).ToList();
             //ListaComparacion = diferencias;
         }
         private void dataGridView3_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -331,10 +334,11 @@ namespace CellShop
         private void button5_Click(object sender, EventArgs e)
         {
             ComprobarDvs();
-           
+
         }
 
-        void ComprobarDvs() {
+        void ComprobarDvs()
+        {
 
             // Hacer las comparaciones solo si ambas listas tienen elementos
             if (ListaDigitosMemoria.Count > 0 && ListaDigitos.Count > 0)
@@ -343,7 +347,7 @@ namespace CellShop
             }
             else
             {
-                MessageBox.Show("No hay datos para comparar.");
+                MessageBox.Show(Traductor.T("MSG_DV_NO_HAY_DATOS_COMPARAR", "No hay datos para comparar."));
             }
 
             //dataGridView4.DataSource = null;
@@ -353,7 +357,8 @@ namespace CellShop
 
         }
 
-        void GenerarDvs() {
+        void GenerarDvs()
+        {
 
             // Limpiar la lista de DV en memoria
             ListaDigitosMemoria.Clear();
@@ -385,7 +390,7 @@ namespace CellShop
 
         private void button6_Click(object sender, EventArgs e)
         {
-           
+
         }
 
 

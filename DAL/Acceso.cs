@@ -24,6 +24,7 @@ namespace DAL_H
                 conexion.Open();
 
                 //DESKTOP-GH3C8I6\SQLEXPRESS
+                //SAMSUNG-BOOK\\SQLEXPRESS
             }
         }
 
@@ -104,9 +105,20 @@ namespace DAL_H
             {
                 filas = comando.ExecuteNonQuery();
             }
-            catch
+            catch (Exception ex)
             {
                 filas = -1;
+                // DIAGNOSTICO TEMPORAL: antes esto se tragaba el error sin dejar
+                // rastro. Lo dejamos anotado en un archivo para encontrar la causa
+                // real (no usamos MessageBox aca porque DAL_H no debe depender de
+                // System.Windows.Forms). Sacar este log una vez resuelto el problema.
+                try
+                {
+                    System.IO.File.AppendAllText(
+                        System.IO.Path.Combine(System.IO.Path.GetTempPath(), "CellShop_errores_sql.txt"),
+                        $"{DateTime.Now}: Error ejecutando '{nombre}': {ex.Message}{Environment.NewLine}");
+                }
+                catch { /* si ni siquiera se puede loguear, no hacemos nada mas */ }
             }
 
             comando.Parameters.Clear();

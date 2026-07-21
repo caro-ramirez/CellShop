@@ -25,7 +25,8 @@ namespace CellShop
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = negAdmin.ListarClientes();
         }
-        private void Listar() {
+        private void Listar()
+        {
 
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = negAdmin.ListarClientes();
@@ -40,17 +41,18 @@ namespace CellShop
                 cliente.c_nombre = txtNombreCli.Text;
                 cliente.c_apellido = txtApellidoCli.Text;
 
-                MessageBox.Show("Cliente Modificado");
+                MessageBox.Show(Traductor.T("MSG_CLIENTE_MODIFICADO", "Cliente Modificado"));
 
                 negAdmin.ModificarCliente(cliente);
             }
-            else {
-                MessageBox.Show("Debe ingresar el DNI del cliente a modificar");
+            else
+            {
+                MessageBox.Show(Traductor.T("MSG_DNI_CLIENTE_MODIFICAR", "Debe ingresar el DNI del cliente a modificar"));
             }
 
             Listar();
 
-            
+
         }
 
         private void button2_Click(object sender, EventArgs e)
@@ -63,29 +65,31 @@ namespace CellShop
 
                 cliente.c_dni = int.Parse(txtDNI.Text);
 
-               res = negAdmin.EliminarCliente(cliente);
+                res = negAdmin.EliminarCliente(cliente);
 
                 if (res == 1)
                 {
 
                     Listar();
 
-                    MessageBox.Show("Cliente Eliminado");
+                    MessageBox.Show(Traductor.T("MSG_CLIENTE_ELIMINADO", "Cliente Eliminado"));
                 }
-                else {
+                else
+                {
 
-                    MessageBox.Show("Cliente no encontrado");
+                    MessageBox.Show(Traductor.T("MSG_CLIENTE_NO_ENCONTRADO", "Cliente no encontrado"));
                 }
             }
-            else {
-                MessageBox.Show("Debe ingresar el DNI para eliminar un cliente.");
+            else
+            {
+                MessageBox.Show(Traductor.T("MSG_DNI_CLIENTE_ELIMINAR", "Debe ingresar el DNI para eliminar un cliente."));
             }
-            
+
         }
 
         private void btn_alta_Click(object sender, EventArgs e)
         {
-            BE_H.Cliente cliente= new BE_H.Cliente();
+            BE_H.Cliente cliente = new BE_H.Cliente();
 
             try
             {
@@ -101,7 +105,7 @@ namespace CellShop
                 negAdmin.RegistrarCliente(cliente);
                 Listar();
 
-                MessageBox.Show("Cliente Registrado");
+                MessageBox.Show(Traductor.T("MSG_CLIENTE_REGISTRADO", "Cliente Registrado"));
 
             }
             catch (Exception ex)

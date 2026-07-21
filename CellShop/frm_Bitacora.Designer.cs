@@ -64,6 +64,7 @@
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(193, 43);
             this.button1.TabIndex = 1;
+            this.button1.Tag = "BITACORA_BTN_FILTRAR";
             this.button1.Text = "Filtrar";
             this.button1.UseVisualStyleBackColor = false;
             this.button1.Click += new System.EventHandler(this.button1_Click);
@@ -79,6 +80,7 @@
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(193, 43);
             this.button2.TabIndex = 2;
+            this.button2.Tag = "BITACORA_BTN_LIMPIAR";
             this.button2.Text = "Limpiar Filtros";
             this.button2.UseVisualStyleBackColor = false;
             this.button2.Click += new System.EventHandler(this.button2_Click);
@@ -101,6 +103,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(59, 22);
             this.label1.TabIndex = 4;
+            this.label1.Tag = "BITACORA_LBL_USUARIO";
             this.label1.Text = "Usuario";
             // 
             // label2
@@ -112,6 +115,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(52, 22);
             this.label2.TabIndex = 6;
+            this.label2.Tag = "BITACORA_LBL_ACCION";
             this.label2.Text = "Accion";
             // 
             // txtAccion
@@ -141,6 +145,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(96, 22);
             this.label3.TabIndex = 8;
+            this.label3.Tag = "BITACORA_LBL_HORARIO_INICIAL";
             this.label3.Text = "Horario Inicial";
             // 
             // chkFiltrarHorario
@@ -153,6 +158,7 @@
             this.chkFiltrarHorario.Size = new System.Drawing.Size(136, 26);
             this.chkFiltrarHorario.TabIndex = 9;
             this.chkFiltrarHorario.TabStop = true;
+            this.chkFiltrarHorario.Tag = "BITACORA_CHK_FILTRAR_FECHA";
             this.chkFiltrarHorario.Text = "Filtrar por Fecha";
             this.chkFiltrarHorario.UseVisualStyleBackColor = true;
             // 
@@ -165,6 +171,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(92, 22);
             this.label4.TabIndex = 11;
+            this.label4.Tag = "BITACORA_LBL_HORARIO_FINAL";
             this.label4.Text = "Horario Final";
             // 
             // dateTimePickerFechaFinal

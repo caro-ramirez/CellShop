@@ -14,10 +14,10 @@ using Newtonsoft.Json;
 
 namespace CellShop
 {
-    public partial class frm_Serializar : Form
+    public partial class frm_Serializar : FormObserverWraper
     {
         BLL_H.Administrador negAdmin = new BLL_H.Administrador();
-        
+
         public frm_Serializar()
         {
             InitializeComponent();

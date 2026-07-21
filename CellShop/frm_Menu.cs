@@ -16,7 +16,7 @@ using System.Net.Security;
 
 
 namespace CellShop
-{ 
+{
     public partial class frm_Menu : FormObserverWraper
     {
         private static List<Cliente> clientes = new List<Cliente>();
@@ -40,7 +40,8 @@ namespace CellShop
 
         }
 
-        void SincronizarUser() {
+        void SincronizarUser()
+        {
             Usuario usuario = Services.SessionManager.GetInstance.Usuario;
             aux = usuario;
             IdiomaService.GetInstance.Idioma = Program.usuariox.idioma;
@@ -80,7 +81,7 @@ namespace CellShop
 
         private void altaMedicoToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            
+
         }
 
         private void especialidadesToolStripMenuItem_Click(object sender, EventArgs e)
@@ -106,11 +107,13 @@ namespace CellShop
 
         private void pacientesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-         
+
         }
 
-        public void  MostrarPermisos() {
-            if (Services.SessionManager.GetInstance != null) {
+        public void MostrarPermisos()
+        {
+            if (Services.SessionManager.GetInstance != null)
+            {
                 Program.usuariox = Services.SessionManager.GetInstance.Usuario;
 
                 listaNombres = gestor.DevolverAccesos(Services.SessionManager.GetInstance.Rol);
@@ -119,22 +122,49 @@ namespace CellShop
             //dataGridView2.DataSource = listaNombres.Select(x => new { ID_PERMISO = x }).ToList();
         }
 
-        public void VisualizarPermisos() {
+        public void VisualizarPermisos()
+        {
 
             foreach (ToolStripMenuItem item in menuStrip1.Items)
             {
+                VisualizarPermisosRecursivo(item);
+            }
+        }
 
+        /// <summary>
+        /// T07 - Antes esto solo miraba el primer nivel del menu (menuStrip1.Items),
+        /// por lo que un item anidado (como DV, dentro de "Administrador") no podia
+        /// tener su propio permiso independiente: solo heredaba el Enabled de su padre.
+        /// Ahora se recorre el menu completo de forma recursiva, habilitando cualquier
+        /// item (a cualquier profundidad) cuyo Tag figure en los accesos del rol.
+        /// </summary>
+        private void VisualizarPermisosRecursivo(ToolStripMenuItem item)
+        {
+            // T05 - Algunos items (DV, Re-verificar integridad) necesitaban un Tag
+            // propio para traduccion, distinto del permiso que los habilita. En esos
+            // casos, el ID de permiso se guarda en AccessibleDescription en vez de Tag.
+            // El resto de los items del menu sigue usando Tag como siempre.
+            string idPermisoRequerido = !string.IsNullOrEmpty(item.AccessibleDescription)
+                ? item.AccessibleDescription
+                : item.Tag?.ToString();
+
+            if (idPermisoRequerido != null)
+            {
                 foreach (string mostrar in listaNombres)
                 {
-
-                    if (item.Tag.ToString() == mostrar)
+                    if (idPermisoRequerido == mostrar)
                     {
-
                         item.Enabled = true;
                     }
                 }
+            }
 
-
+            foreach (ToolStripItem hijo in item.DropDownItems)
+            {
+                if (hijo is ToolStripMenuItem hijoMenu)
+                {
+                    VisualizarPermisosRecursivo(hijoMenu);
+                }
             }
         }
         private void Form1_Load(object sender, EventArgs e)
@@ -146,30 +176,53 @@ namespace CellShop
             //frm_Login login = new frm_Login();
             //login.StartPosition = FormStartPosition.CenterParent;
             //login.ShowDialog();
-           
+
             MostrarPermisos();
             VisualizarPermisos();
-
-
-            //dataGridView1.DataSource = null;
-            //dataGridView1.DataSource = bllBotones;
 
             //*******Inicio Idioma *******//
 
             toolStripStatusLabel1.Text = "User: " + Program.usuariox.username;
-            comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboBox1.DataSource = idioma.DevolverIdiomas();
-            //int auxx = 0;
-            //foreach (var item in comboBox1.Items)
-            //{
-            //    if (item.ToString() == usu.idioma.NombreIdioma)
-            //    {
-            //        comboBox1.SelectedIndex = auxx;
-            //    }
-            //    else auxx++;
-            //}
+            CargarComboIdiomas();
 
             //*******Fin Idioma*******//
+        }
+
+        /// <summary>
+        /// T05 - Antes el combo de idiomas se cargaba UNA sola vez al abrir el
+        /// menu. Si despues creabas un idioma nuevo desde "Cargar Idioma", esa
+        /// pantalla nunca le avisaba a frm_Menu, asi que el idioma nuevo no
+        /// aparecia hasta reiniciar la app. Este metodo se puede volver a llamar
+        /// (por ejemplo, cuando frm_Menu recupera el foco) para traer la lista
+        /// de idiomas actualizada sin perder el que esta seleccionado.
+        /// </summary>
+        public void CargarComboIdiomas()
+        {
+            // Si el combo ya tiene algo seleccionado (ej. refresco en caliente
+            // tras crear un idioma nuevo), lo respetamos. Si es la PRIMERA vez
+            // (recien logueado, combo todavia vacio), usamos el idioma guardado
+            // del usuario - antes esto quedaba en null y el combo caia en el
+            // primer idioma de la lista (por eso aparecia "chino" sin haberlo
+            // elegido).
+            string idiomaActual = comboBox1.SelectedItem?.ToString()
+                ?? Program.usuariox?.idioma?.NombreIdioma;
+
+            comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBox1.DataSource = null;
+            comboBox1.DataSource = idioma.DevolverIdiomas();
+
+            if (idiomaActual != null && comboBox1.Items.Contains(idiomaActual))
+                comboBox1.SelectedItem = idiomaActual;
+        }
+
+        /// <summary>
+        /// T05 - Refresca la lista de idiomas cada vez que el menu recupera el
+        /// foco (por ejemplo, al volver de la pantalla "Cargar Idioma" despues
+        /// de crear uno nuevo).
+        /// </summary>
+        private void frm_Menu_Activated(object sender, EventArgs e)
+        {
+            CargarComboIdiomas();
         }
 
         private void altaToolStripMenuItem_Click(object sender, EventArgs e)
@@ -181,12 +234,12 @@ namespace CellShop
 
         private void especialidadesToolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            
+
         }
 
         private void estudiosToolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            
+
 
 
 
@@ -225,12 +278,12 @@ namespace CellShop
 
         private void button1_Click(object sender, EventArgs e)
         {
-            
+
         }
 
         private void estudiosToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
-           
+
         }
 
         private void gestionDeTurnosToolStripMenuItem_Click(object sender, EventArgs e)
@@ -242,12 +295,12 @@ namespace CellShop
 
         private void estudiosRealizadosToolStripMenuItem_Click(object sender, EventArgs e)
         {
-           
+
         }
 
         private void turnosPacienteToolStripMenuItem_Click(object sender, EventArgs e)
         {
-           // frm_TurnosPaciente frm = new frm_TurnosPaciente();
+            // frm_TurnosPaciente frm = new frm_TurnosPaciente();
             //frm.ShowDialog();
         }
 
@@ -258,7 +311,7 @@ namespace CellShop
 
         private void loginToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            
+
         }
 
         private void iniciarSesionToolStripMenuItem_Click(object sender, EventArgs e)
@@ -266,15 +319,16 @@ namespace CellShop
             if (Program.usuariox != null)
             {
 
-                MessageBox.Show("Sesion ya iniciada");
+                MessageBox.Show(Traductor.T("MSG_SESION_YA_INICIADA", "Sesion ya iniciada"));
 
-                
+
             }
-            else { 
-            frm_Login login = new frm_Login();
-            login.StartPosition = FormStartPosition.CenterParent;
-            login.FormClosed += FrmLogin_FormClosed;
-            login.ShowDialog();
+            else
+            {
+                frm_Login login = new frm_Login();
+                login.StartPosition = FormStartPosition.CenterParent;
+                login.FormClosed += FrmLogin_FormClosed;
+                login.ShowDialog();
             }
         }
 
@@ -311,7 +365,7 @@ namespace CellShop
 
             if (SessionManager.GetInstance.Usuario == null)
             {
-                MessageBox.Show("Sesión no iniciada");
+                MessageBox.Show(Traductor.T("MSG_SESION_NO_INICIADA", "Sesión no iniciada"));
             }
             else
             {
@@ -321,7 +375,7 @@ namespace CellShop
 
                 SessionManager.Logout();
 
-                MessageBox.Show("Se cerró la sesión correctamente.");
+                MessageBox.Show(Traductor.T("MSG_SESION_CERRADA", "Se cerró la sesión correctamente."));
 
                 this.Close();
                 frm_Login frm = new frm_Login();
@@ -396,9 +450,10 @@ namespace CellShop
 
         private void frm_Menu_VisibleChanged(object sender, EventArgs e)
         {
-            
+
         }
-        private void AbrirFormularioHijo(frm_Login form) {
+        private void AbrirFormularioHijo(frm_Login form)
+        {
 
         }
 
@@ -409,26 +464,23 @@ namespace CellShop
 
         private void comboBox1_SelectionChangeCommitted(object sender, EventArgs e)
         {
-            Idioma idiomaa = new Idioma("","");
+            Idioma idiomaa = new Idioma("", "");
             idiomaa.NombreIdioma = comboBox1.SelectedItem.ToString();
-            //SessionManager.GetInstance.idioma = idiomaa;
 
             BLL_H.IdiomaService.GetInstance.Idioma = idiomaa;
-                
+
+            // T05 - antes esto solo vivia en memoria y se perdia al cerrar sesion.
+            // Ahora se persiste en USUARIO.Idioma y se sincroniza la sesion actual.
+            Program.usuariox.idioma = idiomaa;
+            Services.SessionManager.GetInstance.idioma = idiomaa;
+
+            BLL_H.Login loguearBLL = new BLL_H.Login();
+            loguearBLL.GuardarIdiomaUsuario(Program.usuariox.username, idiomaa.NombreIdioma);
         }
 
         private void cargarIdiomaToolStripMenuItem_Click(object sender, EventArgs e)
         {
             CargarIdioma frm = new CargarIdioma();
-            frm.MdiParent = this;
-            frm.WindowState = FormWindowState.Maximized;
-            frm.Text = "";
-            frm.Show();
-        }
-
-        private void modificarIdiomaToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            ModificarIdioma frm = new ModificarIdioma();
             frm.MdiParent = this;
             frm.WindowState = FormWindowState.Maximized;
             frm.Text = "";
@@ -484,6 +536,17 @@ namespace CellShop
         private void dVToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frm_DV frm = new frm_DV();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
+            frm.Show();
+        }
+
+        private void reverificarIntegridadToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // T07 - Reutiliza la misma pantalla/logica de verificacion del arranque,
+            // pero en modo "no es inicio de app": no navega al login, solo informa.
+            frm_DV_Start frm = new frm_DV_Start(false);
             frm.MdiParent = this;
             frm.WindowState = FormWindowState.Maximized;
             frm.Text = "";

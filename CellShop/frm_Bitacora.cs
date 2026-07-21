@@ -27,9 +27,10 @@ namespace CellShop
 
         private void CargarBitacora()
         {
-            listaBitacora = admin.ListarBitacora();
+            listaBitacora = admin.ListarBitacora().OrderBy(b => b.horario).ToList();
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = listaBitacora;
+            this.Text = $"Bitacora ({listaBitacora.Count} registros cargados)";
         }
 
         private void button2_Click(object sender, EventArgs e)
@@ -57,6 +58,7 @@ namespace CellShop
                             && (string.IsNullOrEmpty(accion) || b.accion.Contains(accion))
                             && (!fechaInicial.HasValue || b.horario.Date >= fechaInicial.Value.Date)
                             && (!fechaFinal.HasValue || b.horario.Date <= fechaFinal.Value.Date))
+                .OrderBy(b => b.horario)
                 .ToList();
 
             // Mostrar la lista filtrada en el DataGridView

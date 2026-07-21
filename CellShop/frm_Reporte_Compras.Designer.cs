@@ -45,6 +45,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(54, 13);
             this.label2.TabIndex = 13;
+            this.label2.Tag = "REPORTE_LBL_FECHA_FIN";
             this.label2.Text = "Fecha Fin";
             // 
             // label1
@@ -54,6 +55,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(65, 13);
             this.label1.TabIndex = 12;
+            this.label1.Tag = "REPORTE_LBL_FECHA_INICIO";
             this.label1.Text = "Fecha Inicio";
             // 
             // dateTimePicker2
@@ -76,6 +78,7 @@
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(217, 27);
             this.button1.TabIndex = 9;
+            this.button1.Tag = "REPORTE_BTN_GENERAR";
             this.button1.Text = "Generar Reporte";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
@@ -86,6 +89,7 @@
             this.btn_aplicar.Name = "btn_aplicar";
             this.btn_aplicar.Size = new System.Drawing.Size(217, 30);
             this.btn_aplicar.TabIndex = 8;
+            this.btn_aplicar.Tag = "REPORTE_BTN_APLICAR_FILTRO";
             this.btn_aplicar.Text = "Aplicar Filtro";
             this.btn_aplicar.UseVisualStyleBackColor = true;
             this.btn_aplicar.Click += new System.EventHandler(this.btn_aplicar_Click);

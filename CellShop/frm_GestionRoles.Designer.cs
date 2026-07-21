@@ -42,6 +42,9 @@
             this.label6 = new System.Windows.Forms.Label();
             this.txtIDRol = new System.Windows.Forms.TextBox();
             this.txtRol = new System.Windows.Forms.TextBox();
+            this.lblRolPadre = new System.Windows.Forms.Label();
+            this.cmbRolPadre = new System.Windows.Forms.ComboBox();
+            this.btnAsignarRolPadre = new System.Windows.Forms.Button();
             this.btnnuevoRol = new System.Windows.Forms.Button();
             this.label7 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
@@ -53,6 +56,7 @@
             this.label12 = new System.Windows.Forms.Label();
             this.txtUserRol = new System.Windows.Forms.TextBox();
             this.txtUsername = new System.Windows.Forms.TextBox();
+            this.cmbUserRol = new System.Windows.Forms.ComboBox();
             this.button1 = new System.Windows.Forms.Button();
             this.label13 = new System.Windows.Forms.Label();
             this.dataGridView2 = new System.Windows.Forms.DataGridView();
@@ -67,7 +71,7 @@
             // 
             // treeView1
             // 
-            this.treeView1.Location = new System.Drawing.Point(17, 469);
+            this.treeView1.Location = new System.Drawing.Point(17, 549);
             this.treeView1.Margin = new System.Windows.Forms.Padding(4);
             this.treeView1.Name = "treeView1";
             this.treeView1.Size = new System.Drawing.Size(1535, 243);
@@ -235,6 +239,39 @@
             this.txtRol.Name = "txtRol";
             this.txtRol.Size = new System.Drawing.Size(299, 27);
             this.txtRol.TabIndex = 30;
+            //
+            // lblRolPadre
+            //
+            this.lblRolPadre.AutoSize = true;
+            this.lblRolPadre.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRolPadre.Location = new System.Drawing.Point(17, 429);
+            this.lblRolPadre.Name = "lblRolPadre";
+            this.lblRolPadre.Size = new System.Drawing.Size(130, 22);
+            this.lblRolPadre.TabIndex = 32;
+            this.lblRolPadre.Tag = "GESTROL_LBL_ROL_PADRE";
+            this.lblRolPadre.Text = "Rol padre (opcional)";
+            //
+            // cmbRolPadre
+            //
+            this.cmbRolPadre.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbRolPadre.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbRolPadre.FormattingEnabled = true;
+            this.cmbRolPadre.Location = new System.Drawing.Point(160, 426);
+            this.cmbRolPadre.Name = "cmbRolPadre";
+            this.cmbRolPadre.Size = new System.Drawing.Size(260, 29);
+            this.cmbRolPadre.TabIndex = 33;
+            //
+            // btnAsignarRolPadre
+            //
+            this.btnAsignarRolPadre.Font = new System.Drawing.Font("Arial Narrow", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAsignarRolPadre.Location = new System.Drawing.Point(432, 423);
+            this.btnAsignarRolPadre.Name = "btnAsignarRolPadre";
+            this.btnAsignarRolPadre.Size = new System.Drawing.Size(430, 35);
+            this.btnAsignarRolPadre.TabIndex = 34;
+            this.btnAsignarRolPadre.Tag = "GESTROL_BTN_ASIGNAR_ROL_PADRE";
+            this.btnAsignarRolPadre.Text = "Asignar Rol padre al Rol seleccionado en la grilla";
+            this.btnAsignarRolPadre.UseVisualStyleBackColor = true;
+            this.btnAsignarRolPadre.Click += new System.EventHandler(this.btnAsignarRolPadre_Click);
             // 
             // btnnuevoRol
             // 
@@ -256,7 +293,7 @@
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(9, 443);
+            this.label7.Location = new System.Drawing.Point(9, 523);
             this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(205, 22);
@@ -354,6 +391,18 @@
             this.txtUserRol.Name = "txtUserRol";
             this.txtUserRol.Size = new System.Drawing.Size(563, 27);
             this.txtUserRol.TabIndex = 47;
+            this.txtUserRol.Visible = false;
+            //
+            // cmbUserRol
+            //
+            this.cmbUserRol.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbUserRol.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbUserRol.FormattingEnabled = true;
+            this.cmbUserRol.Location = new System.Drawing.Point(8, 30);
+            this.cmbUserRol.Margin = new System.Windows.Forms.Padding(4);
+            this.cmbUserRol.Name = "cmbUserRol";
+            this.cmbUserRol.Size = new System.Drawing.Size(563, 29);
+            this.cmbUserRol.TabIndex = 48;
             // 
             // txtUsername
             // 
@@ -442,6 +491,7 @@
             this.panel2.Controls.Add(this.label11);
             this.panel2.Controls.Add(this.dataGridView2);
             this.panel2.Controls.Add(this.txtUserRol);
+            this.panel2.Controls.Add(this.cmbUserRol);
             this.panel2.Controls.Add(this.label12);
             this.panel2.Controls.Add(this.label13);
             this.panel2.Controls.Add(this.button1);
@@ -457,8 +507,11 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1572, 725);
+            this.ClientSize = new System.Drawing.Size(1572, 805);
             this.Controls.Add(this.label7);
+            this.Controls.Add(this.lblRolPadre);
+            this.Controls.Add(this.cmbRolPadre);
+            this.Controls.Add(this.btnAsignarRolPadre);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.treeView1);
             this.Controls.Add(this.panel1);
@@ -494,6 +547,9 @@
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.TextBox txtIDRol;
         private System.Windows.Forms.TextBox txtRol;
+        private System.Windows.Forms.Label lblRolPadre;
+        private System.Windows.Forms.ComboBox cmbRolPadre;
+        private System.Windows.Forms.Button btnAsignarRolPadre;
         private System.Windows.Forms.Button btnnuevoRol;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label8;
@@ -504,6 +560,7 @@
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.TextBox txtUserRol;
+        private System.Windows.Forms.ComboBox cmbUserRol;
         private System.Windows.Forms.TextBox txtUsername;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Label label13;

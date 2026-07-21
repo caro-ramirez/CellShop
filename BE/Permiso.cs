@@ -22,13 +22,13 @@ namespace BE_H
 
         public override void AgregarHijo(Componente c)
         {
-            // es vacio por que los archivos no tienen hijos. permisos simple?
+            // es vacio por que los archivos no tienen hijos. permisos simple
         }
 
         public override List<Componente> ObtenerHijos()
         {
 
-            return null;  // es vacio por que los archivos no tienen hijos. permisos simple?
+            return new List<Componente>();  // una hoja no tiene hijos, pero devolvemos lista vacia (no null) para que cualquier recorrido que llame ObtenerHijos() sin chequear el tipo no rompa con NullReferenceException.
         }
 
         public override int ObtenerTamaño

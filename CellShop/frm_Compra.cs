@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace CellShop
 {
-    public partial class frm_Compra : Form
+    public partial class frm_Compra : FormObserverWraper
     {
 
         public static List<Proveedor> clientes = new List<Proveedor>();
@@ -40,7 +40,7 @@ namespace CellShop
             {
                 cliente.cod_proveedor = int.Parse(txtDNI.Text);
             }
-            else { MessageBox.Show("Ingrese un Proveedor a buscar."); }
+            else { MessageBox.Show(Traductor.T("MSG_INGRESE_PROVEEDOR_BUSCAR", "Ingrese un Proveedor a buscar.")); }
 
             foreach (Proveedor c in clientes)
             {
@@ -59,7 +59,7 @@ namespace CellShop
             }
             else
             {
-                MessageBox.Show("El Proveedor no está registrado");
+                MessageBox.Show(Traductor.T("MSG_PROVEEDOR_NO_REGISTRADO", "El Proveedor no está registrado"));
             }
         }
 
@@ -103,7 +103,7 @@ namespace CellShop
             }
             else
             {
-                MessageBox.Show("El producto no está registrado");
+                MessageBox.Show(Traductor.T("MSG_PRODUCTO_NO_REGISTRADO", "El producto no está registrado"));
             }
         }
 
@@ -137,9 +137,9 @@ namespace CellShop
                     dataGridView2.DataSource = carrito.ObtenerProductos();
                     ColumnasNombre();
                 }
-                catch { MessageBox.Show("Complete todos los campos"); }
+                catch { MessageBox.Show(Traductor.T("MSG_COMPLETE_CAMPOS", "Complete todos los campos")); }
             }
-            else { MessageBox.Show("Debe seleccionar un cliente antes de generar una venta."); }
+            else { MessageBox.Show(Traductor.T("MSG_SELECCIONE_CLIENTE_VENTA", "Debe seleccionar un cliente antes de generar una venta.")); }
 
         }
 
@@ -162,7 +162,7 @@ namespace CellShop
                 dataGridView2.DataSource = null;
                 dataGridView2.DataSource = carrito.ObtenerProductos();
             }
-            else { MessageBox.Show("Debe seleccionar un producto a eliminar."); }
+            else { MessageBox.Show(Traductor.T("MSG_SELECCIONE_PRODUCTO_ELIMINAR", "Debe seleccionar un producto a eliminar.")); }
 
             ColumnasNombre();
         }
@@ -192,7 +192,7 @@ namespace CellShop
             dataGridView2.DataSource = null;
             //**************
 
-            MessageBox.Show("Cotizacion generada. Recibirá la factura para realizar el pago.");
+            MessageBox.Show(Traductor.T("MSG_COTIZACION_GENERADA", "Cotizacion generada. Recibirá la factura para realizar el pago."));
         }
 
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)

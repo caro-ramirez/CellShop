@@ -13,7 +13,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace CellShop
 {
-    public partial class ModificarIdioma : Form
+    public partial class ModificarIdioma : FormObserverWraper
     {
         public ModificarIdioma()
         {

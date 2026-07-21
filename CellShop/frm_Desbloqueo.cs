@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace CellShop
 {
-    public partial class frm_Desbloqueo : Form
+    public partial class frm_Desbloqueo : FormObserverWraper
     {
         BLL_H.Administrador negAdmin = new BLL_H.Administrador();
         public frm_Desbloqueo()
@@ -27,14 +27,16 @@ namespace CellShop
 
             int res = negAdmin.Desbloquear(usu);
 
-            if (res == 1) {
-                MessageBox.Show("Usuario Desbloqueado");
+            if (res == 1)
+            {
+                MessageBox.Show(Traductor.T("MSG_USUARIO_DESBLOQUEADO", "Usuario Desbloqueado"));
             }
-            else {
+            else
+            {
 
-                MessageBox.Show("Usuario no encontrado");
-                    }
-            
+                MessageBox.Show(Traductor.T("MSG_USUARIO_NO_ENCONTRADO", "Usuario no encontrado"));
+            }
+
         }
 
         private void label1_Click(object sender, EventArgs e)

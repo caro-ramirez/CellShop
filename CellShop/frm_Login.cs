@@ -13,7 +13,7 @@ using Services;
 
 namespace CellShop
 {
-    public partial class frm_Login : Form
+    public partial class frm_Login : FormObserverWraper
     {
         BLL_H.Login Loguear = new BLL_H.Login();
         Services.Usuario usuario = new Services.Usuario();
@@ -43,7 +43,7 @@ namespace CellShop
                 {
                     SessionManager.Login(usuario); // singleton valida si el usuario ya esta logueado
 
-                    MessageBox.Show("Sesión Iniciada");
+                    MessageBox.Show(Traductor.T("MSG_SESION_INICIADA", "Sesión Iniciada"));
 
                     //MessageBox.Show(gestor.DevolverAccesos(SessionManager.GetInstance.Usuario.rolUser).ToString());
 
@@ -57,12 +57,12 @@ namespace CellShop
                     if (Loguear.L_CheckBloq(usuario, intentos) == 1)
                     {
 
-                        MessageBox.Show("El usuario está bloqueado. Contacte un administrador");
+                        MessageBox.Show(Traductor.T("MSG_USUARIO_BLOQUEADO", "El usuario está bloqueado. Contacte un administrador"));
                     }
                     else
                     {
 
-                        MessageBox.Show("Credenciales Incorrectas");
+                        MessageBox.Show(Traductor.T("MSG_CREDENCIALES_INCORRECTAS", "Credenciales Incorrectas"));
                     }
 
                 }

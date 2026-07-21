@@ -17,7 +17,7 @@ using PdfDocument = PdfSharp.Pdf.PdfDocument;
 
 namespace CellShop
 {
-    public partial class frm_Reporte_Compras : Form
+    public partial class frm_Reporte_Compras : FormObserverWraper
     {
         BLL_H.Administrador negAdmin = new BLL_H.Administrador();
 
@@ -92,7 +92,7 @@ namespace CellShop
                     pdf.Save(filePath);
                 }
 
-                MessageBox.Show("El reporte PDF se ha generado y guardado con éxito.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(Traductor.T("MSG_REPORTE_PDF_EXITO", "El reporte PDF se ha generado y guardado con éxito."), Traductor.T("MSG_EXITO_TITULO", "Éxito"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
@@ -110,5 +110,5 @@ namespace CellShop
             dataGridView1.DataSource = negAdmin.ListarComprasHorario(dateTimePicker1.Value, dateTimePicker2.Value);
         }
     }
-    
+
 }

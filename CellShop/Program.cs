@@ -17,7 +17,7 @@ namespace CellShop
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frm_DV_Start());
+            Application.Run(new frm_Login());
         }
 
         public static Usuario usuariox;

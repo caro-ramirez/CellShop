@@ -78,6 +78,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(126, 22);
             this.label2.TabIndex = 84;
+            this.label2.Tag = "RESPALDO_LBL_RUTA";
             this.label2.Text = "Ruta del Respaldo";
             // 
             // textBox2
@@ -110,6 +111,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(149, 22);
             this.label3.TabIndex = 86;
+            this.label3.Tag = "RESPALDO_LBL_NOMBRE";
             this.label3.Text = "Nombre del Respaldo";
             // 
             // textBox3

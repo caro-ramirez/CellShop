@@ -13,7 +13,7 @@ using BLL_H;
 
 namespace CellShop
 {
-    public partial class frm_Respaldo : Form
+    public partial class frm_Respaldo : FormObserverWraper
     {
         BLL_H.Administrador bllAdmin = new Administrador();
         string ruta;
@@ -41,7 +41,7 @@ namespace CellShop
 
                     rutaSeleccionada = rutaSeleccionada.Replace('\\', '/');
 
-                   // textBox1.Text = rutaSeleccionada;
+                    // textBox1.Text = rutaSeleccionada;
                 }
             }
         }
@@ -57,9 +57,9 @@ namespace CellShop
 
             res = bllAdmin.GuardarBD(nombreBackup);
 
-           
 
-            MessageBox.Show("El respaldo se ha guardado con éxito");
+
+            MessageBox.Show(Traductor.T("MSG_RESPALDO_GUARDADO", "El respaldo se ha guardado con éxito"));
             string rutaCarpeta = "C:\\Program Files\\Microsoft SQL Server\\MSSQL15.SQLEXPRESS\\MSSQL\\Backup";
 
 
@@ -141,16 +141,17 @@ namespace CellShop
             if (res == "1")
             {
 
-                MessageBox.Show("La base de datos se ha restaurado.");
+                MessageBox.Show(Traductor.T("MSG_BD_RESTAURADA", "La base de datos se ha restaurado."));
 
             }
-            else {
+            else
+            {
 
                 MessageBox.Show(res);
-            
+
             }
 
-            //MessageBox.Show("La base de datos se ha restaurado.");
+            //MessageBox.Show(Traductor.T("MSG_BD_RESTAURADA", "La base de datos se ha restaurado."));
         }
 
         private void button4_Click(object sender, EventArgs e)

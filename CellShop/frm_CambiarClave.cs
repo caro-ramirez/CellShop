@@ -24,7 +24,7 @@ namespace CellShop
         private void button1_Click(object sender, EventArgs e)
         {
             string hashingOld = Encriptador.Hash(txtContraseñaActual.Text);
-           
+
 
             usu = SessionManager.GetInstance.Usuario; // obtiene usuario actual
 
@@ -40,17 +40,18 @@ namespace CellShop
 
                     negUsu.CambiarClave(usu);
 
-                    MessageBox.Show("Su clave fue actualizada correctamente");
+                    MessageBox.Show(Traductor.T("MSG_CLAVE_ACTUALIZADA", "Su clave fue actualizada correctamente"));
                 }
-                else {
+                else
+                {
 
-                    MessageBox.Show("Las claves nuevas no coinciden");
+                    MessageBox.Show(Traductor.T("MSG_CLAVES_NO_COINCIDEN", "Las claves nuevas no coinciden"));
                 }
             }
             else
             {
 
-                MessageBox.Show("Contraseña actual Incorrecta");
+                MessageBox.Show(Traductor.T("MSG_CONTRASENA_ACTUAL_INCORRECTA", "Contraseña actual Incorrecta"));
             }
 
 

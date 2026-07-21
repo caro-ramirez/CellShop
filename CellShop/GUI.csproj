@@ -249,14 +249,9 @@
     <Compile Include="frm_Serializar.Designer.cs">
       <DependentUpon>frm_Serializar.cs</DependentUpon>
     </Compile>
-    <Compile Include="ModificarIdioma.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ModificarIdioma.Designer.cs">
-      <DependentUpon>ModificarIdioma.cs</DependentUpon>
-    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Traductor.cs" />
     <EmbeddedResource Include="CargarIdioma.resx">
       <DependentUpon>CargarIdioma.cs</DependentUpon>
     </EmbeddedResource>
@@ -325,9 +320,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frm_Serializar.resx">
       <DependentUpon>frm_Serializar.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ModificarIdioma.resx">
-      <DependentUpon>ModificarIdioma.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

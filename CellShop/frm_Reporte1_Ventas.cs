@@ -3,6 +3,11 @@ using iTextSharp.text;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using iTextSharp.text.pdf;
+using iTextSharp.text;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.IO;
@@ -17,7 +22,7 @@ using PdfDocument = PdfSharp.Pdf.PdfDocument;
 
 namespace CellShop
 {
-    public partial class frm_Reporte1_Ventas : Form
+    public partial class frm_Reporte1_Ventas : FormObserverWraper
     {
         BLL_H.Empleado negEmpleado = new BLL_H.Empleado();
 
@@ -40,7 +45,7 @@ namespace CellShop
 
             DateTime horario = dateTimePicker1.Value;
 
-           /// MessageBox.Show(horario.ToShortDateString());
+            /// MessageBox.Show(horario.ToShortDateString());
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -109,7 +114,7 @@ namespace CellShop
                     pdf.Save(filePath);
                 }
 
-                MessageBox.Show("El reporte PDF se ha generado y guardado con éxito.", "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(Traductor.T("MSG_REPORTE_PDF_EXITO", "El reporte PDF se ha generado y guardado con éxito."), Traductor.T("MSG_EXITO_TITULO", "Éxito"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
     }

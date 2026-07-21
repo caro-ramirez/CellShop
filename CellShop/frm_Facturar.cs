@@ -51,27 +51,31 @@ namespace CellShop
         {
             List<BE_H.Carrito> carritosPendientes = BLL_H.Carrito.ObtenerCarritos();
 
-            if (txtDNI.Text != "") { 
-            foreach(BE_H.Carrito c in carritosPendientes) {
+            if (txtDNI.Text != "")
+            {
+                foreach (BE_H.Carrito c in carritosPendientes)
+                {
 
-                if (c.cliente.c_dni == int.Parse(txtDNI.Text) ) {
+                    if (c.cliente.c_dni == int.Parse(txtDNI.Text))
+                    {
 
-                    txtNombreCli.Text = c.cliente.c_nombre;
-                    txtApellidoCli.Text = c.cliente.c_apellido;
-                    dataGridView1.DataSource = c.productosCliente;
+                        txtNombreCli.Text = c.cliente.c_nombre;
+                        txtApellidoCli.Text = c.cliente.c_apellido;
+                        dataGridView1.DataSource = c.productosCliente;
 
-                    foreach (Producto p in c.productosCliente) {
-                        total += p.precio;
-                        cant++;
-                        
+                        foreach (Producto p in c.productosCliente)
+                        {
+                            total += p.precio;
+                            cant++;
+
+                        }
+                        lblPrecio.Text = total.ToString();
+                        lblProds.Text = cant.ToString();
+                        ColumnasNombre();
                     }
-                    lblPrecio.Text = total.ToString();
-                    lblProds.Text = cant.ToString();
-                    ColumnasNombre();
-                }
-                else{ MessageBox.Show("El cliente no tiene una compra pendiente."); }
+                    else { MessageBox.Show(Traductor.T("MSG_CLIENTE_SIN_COMPRA_PENDIENTE", "El cliente no tiene una compra pendiente.")); }
 
-            }
+                }
             }
         }
 
@@ -79,19 +83,19 @@ namespace CellShop
         {
             Venta venta = new Venta();
 
-            MessageBox.Show("\n" + "Nombre:" + txtNombreCli.Text + "\n" + "Cantidad de Productos:" + cant + "\n" + "Total:" + total + "\n" + "Gracias por su compra." + "\n");
+            MessageBox.Show(string.Format(Traductor.T("MSG_FACTURA_RESUMEN", "\nNombre: {0}\nCantidad de Productos: {1}\nTotal: {2}\nGracias por su compra.\n"), txtNombreCli.Text, cant, total));
 
             venta.nombrecliente = txtNombreCli.Text;
             txtNombreCli.Clear();
             txtApellidoCli.Clear();
             venta.dnicliente = int.Parse(txtDNI.Text);
-            
+
             venta.totalventa = int.Parse(lblPrecio.Text);
             lblPrecio.Text = 0.ToString();
             venta.totalproductos = int.Parse(lblProds.Text);
             lblProds.Text = 0.ToString();
             venta.horario = DateTime.Now;
-            
+
 
             dataGridView1.DataSource = null;
 
@@ -110,5 +114,5 @@ namespace CellShop
             }
             txtDNI.Clear();
         }
-    } 
+    }
 }

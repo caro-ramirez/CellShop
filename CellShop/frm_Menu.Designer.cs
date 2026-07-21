@@ -1,5 +1,4 @@
-﻿
-namespace CellShop
+﻿namespace CellShop
 {
     partial class frm_Menu
     {
@@ -45,6 +44,7 @@ namespace CellShop
             this.bitacoraCambiosToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.respaldosToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.dVToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.reverificarIntegridadToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.serializarToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.turnosToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.productosToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -66,7 +66,6 @@ namespace CellShop
             this.ayudaEnLineaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.idiomaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.cargarIdiomaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.modificarIdiomaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip1.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -157,6 +156,7 @@ namespace CellShop
             this.bitacoraCambiosToolStripMenuItem,
             this.respaldosToolStripMenuItem,
             this.dVToolStripMenuItem,
+            this.reverificarIntegridadToolStripMenuItem,
             this.serializarToolStripMenuItem});
             this.gestionGeneralToolStripMenuItem.Enabled = false;
             this.gestionGeneralToolStripMenuItem.Name = "gestionGeneralToolStripMenuItem";
@@ -212,6 +212,7 @@ namespace CellShop
             // 
             this.bitacoraCambiosToolStripMenuItem.Name = "bitacoraCambiosToolStripMenuItem";
             this.bitacoraCambiosToolStripMenuItem.Size = new System.Drawing.Size(206, 26);
+            this.bitacoraCambiosToolStripMenuItem.Tag = "MENU_BITACORA_CAMBIOS";
             this.bitacoraCambiosToolStripMenuItem.Text = "Bitacora Cambios";
             this.bitacoraCambiosToolStripMenuItem.Click += new System.EventHandler(this.bitacoraCambiosToolStripMenuItem_Click);
             // 
@@ -219,6 +220,7 @@ namespace CellShop
             // 
             this.respaldosToolStripMenuItem.Name = "respaldosToolStripMenuItem";
             this.respaldosToolStripMenuItem.Size = new System.Drawing.Size(206, 26);
+            this.respaldosToolStripMenuItem.Tag = "MENU_RESPALDOS";
             this.respaldosToolStripMenuItem.Text = "Respaldos";
             this.respaldosToolStripMenuItem.Click += new System.EventHandler(this.respaldosToolStripMenuItem_Click);
             // 
@@ -226,13 +228,27 @@ namespace CellShop
             // 
             this.dVToolStripMenuItem.Name = "dVToolStripMenuItem";
             this.dVToolStripMenuItem.Size = new System.Drawing.Size(206, 26);
+            this.dVToolStripMenuItem.Enabled = false;
+            this.dVToolStripMenuItem.AccessibleDescription = "10";
+            this.dVToolStripMenuItem.Tag = "MENU_DV";
             this.dVToolStripMenuItem.Text = "DV";
             this.dVToolStripMenuItem.Click += new System.EventHandler(this.dVToolStripMenuItem_Click);
+            //
+            // reverificarIntegridadToolStripMenuItem
+            //
+            this.reverificarIntegridadToolStripMenuItem.Name = "reverificarIntegridadToolStripMenuItem";
+            this.reverificarIntegridadToolStripMenuItem.Size = new System.Drawing.Size(206, 26);
+            this.reverificarIntegridadToolStripMenuItem.Enabled = false;
+            this.reverificarIntegridadToolStripMenuItem.AccessibleDescription = "10";
+            this.reverificarIntegridadToolStripMenuItem.Tag = "MENU_REVERIFICAR";
+            this.reverificarIntegridadToolStripMenuItem.Text = "Re-verificar integridad";
+            this.reverificarIntegridadToolStripMenuItem.Click += new System.EventHandler(this.reverificarIntegridadToolStripMenuItem_Click);
             // 
             // serializarToolStripMenuItem
             // 
             this.serializarToolStripMenuItem.Name = "serializarToolStripMenuItem";
             this.serializarToolStripMenuItem.Size = new System.Drawing.Size(206, 26);
+            this.serializarToolStripMenuItem.Tag = "MENU_SERIALIZAR";
             this.serializarToolStripMenuItem.Text = "Serializar";
             this.serializarToolStripMenuItem.Click += new System.EventHandler(this.serializarToolStripMenuItem_Click);
             // 
@@ -352,6 +368,7 @@ namespace CellShop
             // 
             this.facturasRecibidasToolStripMenuItem.Name = "facturasRecibidasToolStripMenuItem";
             this.facturasRecibidasToolStripMenuItem.Size = new System.Drawing.Size(210, 26);
+            this.facturasRecibidasToolStripMenuItem.Tag = "MENU_COMPRAR";
             this.facturasRecibidasToolStripMenuItem.Text = "Comprar";
             this.facturasRecibidasToolStripMenuItem.Click += new System.EventHandler(this.facturasRecibidasToolStripMenuItem_Click);
             // 
@@ -396,13 +413,13 @@ namespace CellShop
             // 
             this.ayudaEnLineaToolStripMenuItem.Name = "ayudaEnLineaToolStripMenuItem";
             this.ayudaEnLineaToolStripMenuItem.Size = new System.Drawing.Size(193, 26);
+            this.ayudaEnLineaToolStripMenuItem.Tag = "MENU_AYUDA_EN_LINEA";
             this.ayudaEnLineaToolStripMenuItem.Text = "Ayuda en Linea";
             // 
             // idiomaToolStripMenuItem
             // 
             this.idiomaToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.cargarIdiomaToolStripMenuItem,
-            this.modificarIdiomaToolStripMenuItem});
+            this.cargarIdiomaToolStripMenuItem});
             this.idiomaToolStripMenuItem.Name = "idiomaToolStripMenuItem";
             this.idiomaToolStripMenuItem.Size = new System.Drawing.Size(67, 26);
             this.idiomaToolStripMenuItem.Tag = "9";
@@ -410,19 +427,15 @@ namespace CellShop
             // 
             // cargarIdiomaToolStripMenuItem
             // 
+            // T06 - unico submenu de Idioma: antes existian "Cargar Idioma" y
+            // "Modificar Idioma" por separado; ahora ambas pantallas estan
+            // fusionadas en una sola (CargarIdioma), que crea el idioma y
+            // permite traducir sus etiquetas en el mismo formulario.
             this.cargarIdiomaToolStripMenuItem.Name = "cargarIdiomaToolStripMenuItem";
             this.cargarIdiomaToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
             this.cargarIdiomaToolStripMenuItem.Tag = "91";
-            this.cargarIdiomaToolStripMenuItem.Text = "Cargar Idioma";
+            this.cargarIdiomaToolStripMenuItem.Text = "Crear nuevo idioma";
             this.cargarIdiomaToolStripMenuItem.Click += new System.EventHandler(this.cargarIdiomaToolStripMenuItem_Click);
-            // 
-            // modificarIdiomaToolStripMenuItem
-            // 
-            this.modificarIdiomaToolStripMenuItem.Name = "modificarIdiomaToolStripMenuItem";
-            this.modificarIdiomaToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
-            this.modificarIdiomaToolStripMenuItem.Tag = "92";
-            this.modificarIdiomaToolStripMenuItem.Text = "Modificar Idioma";
-            this.modificarIdiomaToolStripMenuItem.Click += new System.EventHandler(this.modificarIdiomaToolStripMenuItem_Click);
             // 
             // frm_Menu
             // 
@@ -482,16 +495,17 @@ namespace CellShop
         private System.Windows.Forms.ComboBox comboBox1;
         private System.Windows.Forms.ToolStripMenuItem idiomaToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem cargarIdiomaToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem modificarIdiomaToolStripMenuItem;
         private System.Windows.Forms.StatusStrip statusStrip1;
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel1;
         private System.Windows.Forms.ToolStripMenuItem verBitacoraToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem facturasRecibidasToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem respaldosToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem dVToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem reverificarIntegridadToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem serializarToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem ayudaEnLineaToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem bitacoraCambiosToolStripMenuItem;
     }
 }
+
 

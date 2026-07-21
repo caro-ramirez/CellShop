@@ -43,6 +43,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(59, 22);
             this.label1.TabIndex = 0;
+            this.label1.Tag = "DESBLOQUEO_LBL_USUARIO";
             this.label1.Text = "Usuario";
             this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
@@ -66,6 +67,7 @@
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(220, 52);
             this.button1.TabIndex = 2;
+            this.button1.Tag = "DESBLOQUEO_BTN_DESBLOQUEAR";
             this.button1.Text = "Desbloquear";
             this.button1.UseVisualStyleBackColor = false;
             this.button1.Click += new System.EventHandler(this.button1_Click);

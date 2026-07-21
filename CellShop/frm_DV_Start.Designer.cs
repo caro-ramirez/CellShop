@@ -56,6 +56,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(104, 22);
             this.label4.TabIndex = 25;
+            this.label4.Tag = "DV_COMPROBACION";
             this.label4.Text = "Comprobación";
             // 
             // button5
@@ -69,6 +70,7 @@
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(185, 39);
             this.button5.TabIndex = 24;
+            this.button5.Tag = "DV_BTN_COMPROBAR";
             this.button5.Text = "Comprobar DV";
             this.button5.UseVisualStyleBackColor = false;
             this.button5.Click += new System.EventHandler(this.button5_Click);
@@ -102,6 +104,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(200, 22);
             this.label3.TabIndex = 21;
+            this.label3.Tag = "DV_LBL_MEMORIA";
             this.label3.Text = "Digitos Verificadores Memoria";
             // 
             // button4
@@ -115,6 +118,7 @@
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(225, 39);
             this.button4.TabIndex = 20;
+            this.button4.Tag = "DV_BTN_RECALCULAR";
             this.button4.Text = "Recalcular DV Memoria";
             this.button4.UseVisualStyleBackColor = false;
             this.button4.Click += new System.EventHandler(this.button4_Click);
@@ -138,6 +142,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(171, 22);
             this.label2.TabIndex = 18;
+            this.label2.Tag = "DV_LBL_BDD";
             this.label2.Text = "Digitos Verificadores BDD";
             // 
             // button2
@@ -151,6 +156,7 @@
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(185, 39);
             this.button2.TabIndex = 17;
+            this.button2.Tag = "DV_BTN_ACTUALIZAR_TABLA";
             this.button2.Text = "Actualizar Tabla";
             this.button2.UseVisualStyleBackColor = false;
             this.button2.Click += new System.EventHandler(this.button2_Click);
@@ -186,6 +192,7 @@
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(185, 39);
             this.button1.TabIndex = 28;
+            this.button1.Tag = "DV_BTN_IR_LOGIN";
             this.button1.Text = "Iniciar Sesion";
             this.button1.UseVisualStyleBackColor = false;
             this.button1.Click += new System.EventHandler(this.button1_Click_1);

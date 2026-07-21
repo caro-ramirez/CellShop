@@ -44,9 +44,10 @@ namespace DAL_H
             return acceso.Escribir("REGISTRAR", parametros);
         }
 
-        public int LogUser(Usuario obj) { 
-        
-        List<SqlParameter> parametros = new List<SqlParameter>();
+        public int LogUser(Usuario obj)
+        {
+
+            List<SqlParameter> parametros = new List<SqlParameter>();
             parametros.Add(acceso.CrearParametro("@username", obj.username));
             parametros.Add(acceso.CrearParametro("@userpass", obj.password));
 
@@ -84,7 +85,7 @@ namespace DAL_H
             List<Usuario> L_CheckPass = new List<Usuario>();
 
 
-            DataTable tabla = acceso.Leer("LISTAR_USUARIOS", null); 
+            DataTable tabla = acceso.Leer("LISTAR_USUARIOS", null);
 
             foreach (DataRow registro in tabla.Rows)
             {
@@ -102,15 +103,16 @@ namespace DAL_H
             return L_CheckPass;
         }
 
-        public void BloquearUsuario(Usuario obj) {
+        public void BloquearUsuario(Usuario obj)
+        {
 
-             
+
             List<SqlParameter> parametros = new List<SqlParameter>();
             parametros.Add(acceso.CrearParametro("@username", obj.username));
-            
 
-                acceso.Escribir("BLOQUEAR", parametros);
-           
+
+            acceso.Escribir("BLOQUEAR", parametros);
+
         }
         public int CambiarClave(Usuario obj)
         {
@@ -136,27 +138,29 @@ namespace DAL_H
 
 
 
-            public List<Services.Usuario> Listar() {
+        public List<Services.Usuario> Listar()
+        {
 
             List<Services.Usuario> usuarios = new List<Usuario>();
-            
+
 
             DataTable tabla = acceso.Leer("LOGUEAR", null); //  "" -> proc almacenado
 
-            foreach (DataRow registro in tabla.Rows) { 
-            
-            Services.Usuario usuario = new Services.Usuario();
+            foreach (DataRow registro in tabla.Rows)
+            {
+
+                Services.Usuario usuario = new Services.Usuario();
 
                 usuario.username = registro["username"].ToString();
-                usuario.password = registro["password"].ToString(); 
-                
+                usuario.password = registro["password"].ToString();
+
                 usuarios.Add(usuario);
 
             }
-            
-            
+
+
             return usuarios;
-        
+
 
         }
 
@@ -164,7 +168,7 @@ namespace DAL_H
         {
 
             List<Usuario> L_CheckRol = new List<Usuario>();
-           
+
             int Rol = -1;
 
             DataTable tabla = acceso.Leer("LISTAR_USUARIOS", null);
@@ -188,9 +192,11 @@ namespace DAL_H
 
             }
 
-            foreach (Usuario usu in L_CheckRol) {
+            foreach (Usuario usu in L_CheckRol)
+            {
 
-                if (userLogueado.username == usu.username) {
+                if (userLogueado.username == usu.username)
+                {
                     Rol = usu.rolUser;
                 }
             }
@@ -232,6 +238,19 @@ namespace DAL_H
             }
 
             return idioma;
+        }
+
+        /// <summary>
+        /// T05 - Persiste en USUARIO.Idioma el idioma elegido, para que se
+        /// recupere automaticamente la proxima vez que el usuario se loguee.
+        /// </summary>
+        public int ModificarIdioma(string username, string idioma)
+        {
+            List<SqlParameter> parametros = new List<SqlParameter>();
+            parametros.Add(acceso.CrearParametro("@username", username));
+            parametros.Add(acceso.CrearParametro("@idioma", idioma));
+
+            return acceso.Escribir("MODIFICAR_IDIOMA_USUARIO", parametros);
         }
     }
 }

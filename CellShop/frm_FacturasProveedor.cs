@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace CellShop
 {
-    public partial class frm_FacturasProveedor : Form
+    public partial class frm_FacturasProveedor : FormObserverWraper
     {
         int total, cant;
         BLL_H.Gerente negGerente = new BLL_H.Gerente();
@@ -40,7 +40,7 @@ namespace CellShop
         {
             Compra venta = new Compra();
 
-            MessageBox.Show("\n" + "Nombre:" + txtNombreCli.Text + "\n" + "Cantidad de Productos:" + cant + "\n" + "Total:" + total + "\n" + "Gracias por su compra." + "\n");
+            MessageBox.Show(string.Format(Traductor.T("MSG_FACTURA_RESUMEN", "\nNombre: {0}\nCantidad de Productos: {1}\nTotal: {2}\nGracias por su compra.\n"), txtNombreCli.Text, cant, total));
 
             venta.nombreproveedor = txtNombreCli.Text;
             txtNombreCli.Clear();
@@ -74,13 +74,13 @@ namespace CellShop
             }
 
             txtDNI.Clear();
-            MessageBox.Show("La factura ha sido abonada con éxito.");
+            MessageBox.Show(Traductor.T("MSG_FACTURA_ABONADA", "La factura ha sido abonada con éxito."));
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
             List<BE_H.Carrito> carritosPendientes = BLL_H.Carrito.ObtenerCarritosProveedor();
-           
+
 
             if (txtDNI.Text != "")
             {
@@ -89,7 +89,7 @@ namespace CellShop
 
                     if (c.proveedor.cod_proveedor == int.Parse(txtDNI.Text))
                     {
-                        
+
 
                         txtNombreCli.Text = c.proveedor.p_nombre;
                         txtApellidoCli.Text = c.proveedor.p_categoria;
@@ -105,7 +105,7 @@ namespace CellShop
                         lblProds.Text = cant.ToString();
                         ColumnasNombre();
                     }
-                    else { MessageBox.Show("El Proveedor no tiene facturas pendientes."); }
+                    else { MessageBox.Show(Traductor.T("MSG_PROVEEDOR_SIN_FACTURAS_PENDIENTES", "El Proveedor no tiene facturas pendientes.")); }
 
                 }
             }

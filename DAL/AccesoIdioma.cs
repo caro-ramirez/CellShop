@@ -19,7 +19,7 @@ namespace DAL_H
             //cn = new SqlConnection("initial catalog =TDCampo; data source=DESKTOP-GH3C8I6\\SQLEXPRESS; integrated security = sspi");
             cn.Open();
 
-            //DESKTOP-GH3C8I6\SQLEXPRESS
+            //DESKTOP-GH3C8I6\SQLEXPRESS SAMSUNG-BOOK\\SQLEXPRESS
 
         }
         public void Cerrar()

@@ -23,11 +23,12 @@ namespace CellShop
             InitializeComponent();
         }
 
-        void Listar() {
+        void Listar()
+        {
             // dataGridView1.DataSource = null;
             //dataGridView1.DataSource = negPaciente.Listar();
 
-           // dataGridView1.DataSource = null;
+            // dataGridView1.DataSource = null;
             //dataGridView1.DataSource = negAdmin.Listar();
         }
         private void frm_AltaPaciente_Load(object sender, EventArgs e)
@@ -43,7 +44,7 @@ namespace CellShop
 
         private void btn_alta_Click(object sender, EventArgs e)
         {
-            BE_H.Empleado empleado= new BE_H.Empleado();
+            BE_H.Empleado empleado = new BE_H.Empleado();
 
             try
             {
@@ -51,7 +52,7 @@ namespace CellShop
 
                 hashing = Encriptador.Hash(txtPassword.Text);
 
-                empleado.password = hashing;    
+                empleado.password = hashing;
                 empleado.username = txtUser.Text;
                 empleado.dni = int.Parse(txtDNI.Text);
                 empleado.nombre = txtNombre.Text;
@@ -69,12 +70,12 @@ namespace CellShop
 
                     Listar();
 
-                    MessageBox.Show("Usuario creado");
+                    MessageBox.Show(Traductor.T("MSG_USUARIO_CREADO", "Usuario creado"));
                     this.Close();
                 }
                 else
                 {
-                    MessageBox.Show("El DNI ya esta en uso");
+                    MessageBox.Show(Traductor.T("MSG_DNI_EN_USO", "El DNI ya esta en uso"));
                 }
 
             }
@@ -85,8 +86,8 @@ namespace CellShop
 
             }
 
-          
-            
+
+
 
             /*
             BE_H.Paciente paciente= new BE_H.Paciente();
@@ -146,12 +147,12 @@ namespace CellShop
 
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-           /* BE_H.Paciente paciente = (BE_H.Paciente)dataGridView1.Rows[e.RowIndex].DataBoundItem;
+            /* BE_H.Paciente paciente = (BE_H.Paciente)dataGridView1.Rows[e.RowIndex].DataBoundItem;
 
-            txt_id.Text = paciente.id.ToString();
-            txtNombre.Text = paciente.nombre;
-            txtApellido.Text = paciente.apellido;
-        */
-            }
+             txt_id.Text = paciente.id.ToString();
+             txtNombre.Text = paciente.nombre;
+             txtApellido.Text = paciente.apellido;
+         */
+        }
     }
 }

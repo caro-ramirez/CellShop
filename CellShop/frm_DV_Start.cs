@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 namespace CellShop
 {
-    public partial class frm_DV_Start : Form
+    public partial class frm_DV_Start : FormObserverWraper
     {
         List<(string Tabla, string Digito, string Fecha)> ListaDigitos = new List<(string Tabla, string Digito, string Fecha)>();
         List<(string Tabla, string Digito, string Fecha)> ListaDigitosMemoria = new List<(string Tabla, string Digito, string Fecha)>();
@@ -21,15 +21,41 @@ namespace CellShop
 
         BLL_H.Administrador bllAdmin = new Administrador();
 
-        public frm_DV_Start()
+        // T07 - Si es true, este form actua como el "portón" de arranque de la app
+        // (se muestra antes del login y, si todo esta bien, pasa solo a frm_Login).
+        // Si es false, se abrio manualmente desde el menu (post-login) solo para
+        // re-chequear la integridad puntualmente, sin tocar el flujo de login.
+        private readonly bool esInicioApp;
+
+        public frm_DV_Start() : this(true)
+        {
+        }
+
+        public frm_DV_Start(bool esInicioApp)
         {
             InitializeComponent();
+            this.esInicioApp = esInicioApp;
 
             // Suscribir el evento RowPrePaint al DataGridView
         }
 
-        
-        void ListarDigitos() {
+        /// <summary>
+        /// T05 - Las columnas de estas grillas se auto-generan en tiempo de ejecucion
+        /// (AutoGenerateColumns) a partir de tipos anonimos, asi que no se les puede
+        /// poner Tag desde el Designer. Hay que hacerlo aca, despues de cada binding,
+        /// para que el Observador las pueda traducir igual que cualquier otro control.
+        /// </summary>
+        private void EtiquetarColumnasDV(DataGridView grid)
+        {
+            if (grid.Columns.Contains("Tabla")) grid.Columns["Tabla"].Tag = "DV_COL_TABLA";
+            if (grid.Columns.Contains("Digito")) grid.Columns["Digito"].Tag = "DV_COL_DIGITO";
+            if (grid.Columns.Contains("Fecha")) grid.Columns["Fecha"].Tag = "DV_COL_FECHA";
+            if (grid.Columns.Contains("Diferencia")) grid.Columns["Diferencia"].Tag = "DV_COL_DIFERENCIA";
+        }
+
+
+        void ListarDigitos()
+        {
 
             dataGridView3.DataSource = null;
             dataGridView3.DataSource = bllAdmin.ListarTablas();
@@ -38,6 +64,7 @@ namespace CellShop
             ListaDigitos = bllAdmin.ListarDigitos();
 
             dataGridView3.DataSource = ListaDigitos.Select(d => new { d.Tabla, d.Digito, d.Fecha }).ToList();
+            EtiquetarColumnasDV(dataGridView3);
 
 
         }
@@ -51,6 +78,7 @@ namespace CellShop
 
 
             dataGridView2.DataSource = ListaDigitosMemoria.Select(d => new { d.Tabla, d.Digito, d.Fecha }).ToList();
+            EtiquetarColumnasDV(dataGridView2);
 
 
         }
@@ -145,16 +173,16 @@ namespace CellShop
                 {
                     // No se encontró un elemento equivalente, hay una diferencia
                     diferencias.Add((itemActual.Tabla, "SI"));
-                    lblCheck.Text = "Hay errores.";
+                    lblCheck.Text = Traductor.T("DV_LBL_HAY_ERRORES", "Hay errores.");
                     lblCheck.BackColor = Color.Red;
                     lblCheck.ForeColor = Color.White;
-                    
+
                 }
                 else
                 {
                     // Se encontró un elemento equivalente, no hay diferencia
                     diferencias.Add((itemActual.Tabla, "NO"));
-                    
+
                 }
             }
 
@@ -172,12 +200,13 @@ namespace CellShop
             // Enlazar el DataTable al DataGridView
             dataGridView4.DataSource = dt;
             dataGridView4.DataSource = diferencias.Select(d => new { d.Tabla, d.Diferencia }).ToList();
+            EtiquetarColumnasDV(dataGridView4);
             //ListaComparacion = diferencias;
 
-            
+
         }
 
-       
+
 
         void ComprobarDvs()
         {
@@ -189,7 +218,7 @@ namespace CellShop
             }
             else
             {
-                MessageBox.Show("No hay datos para comparar.");
+                MessageBox.Show(Traductor.T("MSG_DV_NO_HAY_DATOS_COMPARAR", "No hay datos para comparar."));
             }
 
             //dataGridView4.DataSource = null;
@@ -201,7 +230,7 @@ namespace CellShop
         private void frm_DV_Start_Load(object sender, EventArgs e)
         {
 
-            lblCheck.Text = "No hay errores.";
+            lblCheck.Text = Traductor.T("DV_LBL_NO_HAY_ERRORES", "No hay errores.");
             lblCheck.BackColor = Color.Green;
             lblCheck.ForeColor = Color.White;
 
@@ -220,7 +249,43 @@ namespace CellShop
 
             GenerarDvs(); // agrega todos los dvs en memoria a la tabla
             ComprobarDvs(); // comprueba todos los dvs en memoria contra los dvs en bdd
-          
+
+            bool hayErrores = lblCheck.BackColor == Color.Red;
+
+            if (hayErrores)
+            {
+                // T07 - "En caso de error, se debera informar al administrador para que tome las medidas adecuadas"
+                MessageBox.Show(
+                    Traductor.T("MSG_DV_INCONSISTENCIAS", "Se detectaron inconsistencias de integridad en la base de datos (los datos no coinciden con su digito verificador). Revise el detalle en esta pantalla antes de continuar."),
+                    Traductor.T("MSG_DV_TITULO_VERIFICACION", "Verificación de integridad - CellShop"),
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+
+            if (esInicioApp)
+            {
+                // Si estamos re-chequeando desde el menu (post-login) no tiene sentido
+                // seguir mostrando el boton que lleva al login.
+                button1.Visible = false;
+
+                if (!hayErrores)
+                {
+                    // Todo OK: pasamos solos a la ventana de login, sin que el usuario
+                    // tenga que tocar nada (la app "arranca con el login").
+                    this.Hide();
+                    frm_Login frm = new frm_Login();
+                    frm.StartPosition = FormStartPosition.CenterParent;
+                    frm.ShowDialog();
+                }
+                // Si hay errores, la pantalla se queda visible para que el Administrador
+                // pueda revisar el detalle; puede continuar manualmente con el boton
+                // "Continuar de todos modos" si decide asumir el riesgo.
+            }
+            else
+            {
+                // Reutilizado desde el menu post-login: no hay boton de "ir al login".
+                button1.Visible = false;
+            }
 
         }
 
@@ -250,7 +315,7 @@ namespace CellShop
             frm_Login frm = new frm_Login();
             frm.StartPosition = FormStartPosition.CenterParent;
             frm.ShowDialog();
-            
+
         }
     }
 }

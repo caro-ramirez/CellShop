@@ -1,5 +1,4 @@
-﻿using BE_H;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,6 +9,12 @@ namespace BE_H
     public class Directorio : Componente // Permiso Compuesto
     {
         private List<Componente> _hijos; // Directorio tiene muchos componentes
+
+        /// <summary>
+        /// T04 - Un Rol puede tener un Rol padre (jerarquia de roles).
+        /// null = es un rol de nivel superior (no cuelga de otro rol).
+        /// </summary>
+        public int? IDRolPadre { get; set; }
 
         public Directorio(string nombre, int id) : base(nombre, id)
         {  // nombre para crear un nuevo componente

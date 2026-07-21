@@ -25,14 +25,15 @@ namespace BLL_H
             return mp.Listar();
 
         }
-       
-        public int Grabar(BE_H.Empleado empleado) {
 
-           int res = 0;
+        public int Grabar(BE_H.Empleado empleado)
+        {
 
-           DAL_H.MP_ADMINISTRADOR mp_admin = new DAL_H.MP_ADMINISTRADOR();
-     
-           res = mp_admin.Insertar(empleado);
+            int res = 0;
+
+            DAL_H.MP_ADMINISTRADOR mp_admin = new DAL_H.MP_ADMINISTRADOR();
+
+            res = mp_admin.Insertar(empleado);
 
             bitacora.usuario = empleado.username;
             bitacora.accion = "Usuario Creado";
@@ -42,7 +43,8 @@ namespace BLL_H
             return res;
         }
 
-        public int Modificar(BE_H.Empleado empleado) {
+        public int Modificar(BE_H.Empleado empleado)
+        {
 
             int res = 0;
             DAL_H.MP_ADMINISTRADOR mp_admin = new DAL_H.MP_ADMINISTRADOR();
@@ -116,6 +118,11 @@ namespace BLL_H
 
             res = mp.Insertar(producto);
 
+            bitacora.usuario = producto.username;
+            bitacora.accion = "Se registro el producto " + producto.cod_producto;
+            bitacora.horario = DateTime.Now;
+            mp_bitacora.Insertar(bitacora);
+
             return res;
         }
 
@@ -127,6 +134,11 @@ namespace BLL_H
 
             res = mp.EditarProducto(producto);
 
+            bitacora.usuario = producto.username;
+            bitacora.accion = "Se modifico el producto " + producto.cod_producto;
+            bitacora.horario = DateTime.Now;
+            mp_bitacora.Insertar(bitacora);
+
             return res;
         }
         public int EliminarProducto(BE_H.Producto producto)
@@ -136,6 +148,11 @@ namespace BLL_H
             DAL_H.MP_PRODUCTO mp = new DAL_H.MP_PRODUCTO();
 
             res = mp.Borrar(producto);
+
+            bitacora.usuario = producto.username;
+            bitacora.accion = "Se elimino el producto " + producto.cod_producto;
+            bitacora.horario = DateTime.Now;
+            mp_bitacora.Insertar(bitacora);
 
             return res;
         }
@@ -149,7 +166,34 @@ namespace BLL_H
 
             res = mp.RestaurarEstado(producto);
 
+            bitacora.usuario = producto.username;
+            bitacora.accion = "Se restauro el producto " + producto.cod_producto + " a la version " + producto.cod_cambio;
+            bitacora.horario = DateTime.Now;
+            mp_bitacora.Insertar(bitacora);
+
             return res;
+        }
+
+        //************************************ T06b - CONTROL DE CAMBIOS (AUDITORIA) ************************************//
+
+        /// <summary>
+        /// Historial completo (todas las versiones) de todos los productos.
+        /// Responde a quien, cuando y que cambio para la pantalla de auditoria.
+        /// </summary>
+        public List<BE_H.Producto> ListarHistorialProductos()
+        {
+            DAL_H.MP_PRODUCTO mp = new DAL_H.MP_PRODUCTO();
+            return mp.ListarHistorialCompleto();
+        }
+
+        /// <summary>
+        /// Historial completo de un producto puntual, ordenado por version (cod_cambio).
+        /// A partir de esta lista se puede reconstruir el estado del producto en cualquier momento.
+        /// </summary>
+        public List<BE_H.Producto> ListarHistorialProducto(int codProducto)
+        {
+            DAL_H.MP_PRODUCTO mp = new DAL_H.MP_PRODUCTO();
+            return mp.ListarHistorial(codProducto);
         }
 
         //************************************ GESTION CLIENTES ************************************//
@@ -216,6 +260,17 @@ namespace BLL_H
 
         }
 
+        /// <summary>
+        /// Para la pantalla de gestion (frm_Proveedores): solo la version vigente.
+        /// El historial completo vive en frm_BitacoraCambios.
+        /// </summary>
+        public List<BE_H.Proveedor> ListarProveedoresVigentes()
+        {
+            DAL_H.MP_PROVEEDOR mp = new DAL_H.MP_PROVEEDOR();
+
+            return mp.ListarVigentes();
+        }
+
         public int RegistrarProveedor(BE_H.Proveedor proveedor)
         {
 
@@ -224,8 +279,8 @@ namespace BLL_H
             DAL_H.MP_PROVEEDOR mp = new DAL_H.MP_PROVEEDOR();
 
             res = mp.Insertar(proveedor);
-            bitacora.usuario = proveedor.p_nombre;
-            bitacora.accion = "Se registro el proveedor";
+            bitacora.usuario = proveedor.username;
+            bitacora.accion = "Se registro el proveedor " + proveedor.cod_proveedor;
             bitacora.horario = DateTime.Now;
             mp_bitacora.Insertar(bitacora);
             return res;
@@ -238,8 +293,8 @@ namespace BLL_H
             DAL_H.MP_PROVEEDOR mp = new DAL_H.MP_PROVEEDOR();
 
             res = mp.Editar(proveedor);
-            bitacora.usuario = proveedor.p_nombre;
-            bitacora.accion = "Se modifico el proveedor";
+            bitacora.usuario = proveedor.username;
+            bitacora.accion = "Se modifico el proveedor " + proveedor.cod_proveedor;
             bitacora.horario = DateTime.Now;
             mp_bitacora.Insertar(bitacora);
             return res;
@@ -252,11 +307,47 @@ namespace BLL_H
             DAL_H.MP_PROVEEDOR mp = new DAL_H.MP_PROVEEDOR();
 
             res = mp.Borrar(proveedor);
-            bitacora.usuario = proveedor.p_nombre;
-            bitacora.accion = "Se elimino el proveedor";
+            bitacora.usuario = proveedor.username;
+            bitacora.accion = "Se elimino el proveedor " + proveedor.cod_proveedor;
             bitacora.horario = DateTime.Now;
             mp_bitacora.Insertar(bitacora);
             return res;
+        }
+
+        /// <summary>
+        /// T06b - Recompone el estado anterior (rollback) de un proveedor.
+        /// </summary>
+        public int RestaurarProveedor(BE_H.Proveedor proveedor)
+        {
+            int res = 0;
+            DAL_H.MP_PROVEEDOR mp = new DAL_H.MP_PROVEEDOR();
+
+            res = mp.RestaurarEstado(proveedor);
+
+            bitacora.usuario = proveedor.username;
+            bitacora.accion = "Se restauro el proveedor " + proveedor.cod_proveedor + " a la version " + proveedor.cod_cambio;
+            bitacora.horario = DateTime.Now;
+            mp_bitacora.Insertar(bitacora);
+
+            return res;
+        }
+
+        /// <summary>
+        /// T06b - Historial completo (todas las versiones) de todos los proveedores.
+        /// </summary>
+        public List<BE_H.Proveedor> ListarHistorialProveedores()
+        {
+            DAL_H.MP_PROVEEDOR mp = new DAL_H.MP_PROVEEDOR();
+            return mp.ListarHistorialCompleto();
+        }
+
+        /// <summary>
+        /// T06b - Historial completo de un proveedor puntual.
+        /// </summary>
+        public List<BE_H.Proveedor> ListarHistorialProveedor(int codProveedor)
+        {
+            DAL_H.MP_PROVEEDOR mp = new DAL_H.MP_PROVEEDOR();
+            return mp.ListarHistorial(codProveedor);
         }
 
         public List<BE_H.BITACORA> ListarBitacora()
@@ -383,3 +474,4 @@ namespace BLL_H
         }
     }
 }
+

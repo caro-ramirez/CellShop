@@ -14,16 +14,18 @@ namespace BLL_H
     {
         DAL_H.MP_BITACORA mp_bitacora = new DAL_H.MP_BITACORA();
         //BE_H.BITACORA bitacora = new BE_H.BITACORA();
-       
-        public List<Services.Usuario> Listar() { 
-        
-        DAL_H.MP_LOGIN mp = new DAL_H.MP_LOGIN();
 
-            return mp.Listar(); 
+        public List<Services.Usuario> Listar()
+        {
+
+            DAL_H.MP_LOGIN mp = new DAL_H.MP_LOGIN();
+
+            return mp.Listar();
 
         }
 
-        public int Loguear(Services.Usuario usuario) {
+        public int Loguear(Services.Usuario usuario)
+        {
 
             BE_H.BITACORA bitacora = new BITACORA();
             DAL_H.MP_LOGIN mp = new DAL_H.MP_LOGIN();
@@ -41,7 +43,8 @@ namespace BLL_H
                 return 1; // usuario logueado
 
             }
-            else {
+            else
+            {
                 bitacora.usuario = usuario.username;
                 bitacora.accion = " Credenciales Incorrectas";
                 bitacora.horario = DateTime.Now;
@@ -58,7 +61,7 @@ namespace BLL_H
 
             DAL_H.MP_BITACORA mp_bitacora = new DAL_H.MP_BITACORA();
             DAL_H.MP_LOGIN mp = new DAL_H.MP_LOGIN();
-            BE_H.BITACORA bitacora = new BITACORA(); 
+            BE_H.BITACORA bitacora = new BITACORA();
 
             usus = mp.CheckBloq();
 
@@ -82,18 +85,20 @@ namespace BLL_H
                 {
                     mp.SumaIntentos(usu, intentos);
                 }
-                else if (intentos == 3) {
+                else if (intentos == 3)
+                {
                     mp.SumaIntentos(usu, intentos);
                     mp.BloquearUsuario(usu);
                     bloq = 1;
 
-                   
+
                 }
-                       
+
 
             }
 
-            if (bloq == 1) {
+            if (bloq == 1)
+            {
 
                 bitacora.usuario = usu.username;
                 bitacora.accion = "Usuario bloqueado";
@@ -156,7 +161,17 @@ namespace BLL_H
             return idio;
         }
 
-        public void cierroSesion(Usuario usu) {
+        /// <summary>
+        /// T05 - Guarda el idioma elegido por el usuario para que persista entre sesiones.
+        /// </summary>
+        public int GuardarIdiomaUsuario(string username, string idioma)
+        {
+            DAL_H.MP_LOGIN mp = new DAL_H.MP_LOGIN();
+            return mp.ModificarIdioma(username, idioma);
+        }
+
+        public void cierroSesion(Usuario usu)
+        {
 
             DAL_H.MP_BITACORA mp_bitacora = new DAL_H.MP_BITACORA();
             BE_H.BITACORA bitacora = new BITACORA();

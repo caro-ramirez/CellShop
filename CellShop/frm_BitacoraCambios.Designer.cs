@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             this.label4 = new System.Windows.Forms.Label();
+            this.cmbEntidad = new System.Windows.Forms.ComboBox();
+            this.lblEntidad = new System.Windows.Forms.Label();
             this.dateTimePickerFechaFinal = new System.Windows.Forms.DateTimePicker();
             this.chkFiltrarHorario = new System.Windows.Forms.RadioButton();
             this.label3 = new System.Windows.Forms.Label();
@@ -40,6 +42,9 @@
             this.button2 = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.btnRestaurar = new System.Windows.Forms.Button();
+            this.lblDetalle = new System.Windows.Forms.Label();
+            this.txtDetalleCambio = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -52,6 +57,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(92, 22);
             this.label4.TabIndex = 23;
+            this.label4.Tag = "BITCAMB_LBL_HORARIO_FINAL";
             this.label4.Text = "Horario Final";
             // 
             // dateTimePickerFechaFinal
@@ -73,6 +79,7 @@
             this.chkFiltrarHorario.Size = new System.Drawing.Size(136, 26);
             this.chkFiltrarHorario.TabIndex = 21;
             this.chkFiltrarHorario.TabStop = true;
+            this.chkFiltrarHorario.Tag = "BITCAMB_CHK_FILTRAR_FECHA";
             this.chkFiltrarHorario.Text = "Filtrar por Fecha";
             this.chkFiltrarHorario.UseVisualStyleBackColor = true;
             // 
@@ -85,6 +92,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(96, 22);
             this.label3.TabIndex = 20;
+            this.label3.Tag = "BITCAMB_LBL_HORARIO_INICIAL";
             this.label3.Text = "Horario Inicial";
             // 
             // dateTimePickerFechaInicial
@@ -105,7 +113,8 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(115, 22);
             this.label2.TabIndex = 18;
-            this.label2.Text = "Codigo Producto";
+            this.label2.Tag = "BITCAMB_LBL_COD_PRODUCTO";
+            this.label2.Text = "Codigo";
             // 
             // txtCodProducto
             // 
@@ -125,6 +134,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(59, 22);
             this.label1.TabIndex = 16;
+            this.label1.Tag = "BITCAMB_LBL_USUARIO";
             this.label1.Text = "Usuario";
             // 
             // txtUsername
@@ -144,6 +154,7 @@
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(222, 43);
             this.button2.TabIndex = 14;
+            this.button2.Tag = "BITCAMB_BTN_LIMPIAR";
             this.button2.Text = "Limpiar Filtros";
             this.button2.UseVisualStyleBackColor = true;
             this.button2.Click += new System.EventHandler(this.button2_Click);
@@ -156,9 +167,35 @@
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(222, 43);
             this.button1.TabIndex = 13;
+            this.button1.Tag = "BITCAMB_BTN_FILTRAR";
             this.button1.Text = "Filtrar";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // lblEntidad
+            // 
+            this.lblEntidad.AutoSize = true;
+            this.lblEntidad.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblEntidad.Location = new System.Drawing.Point(16, 6);
+            this.lblEntidad.Name = "lblEntidad";
+            this.lblEntidad.Size = new System.Drawing.Size(60, 22);
+            this.lblEntidad.TabIndex = 30;
+            this.lblEntidad.Tag = "BITCAMB_LBL_ENTIDAD";
+            this.lblEntidad.Text = "Entidad:";
+            //
+            // cmbEntidad
+            //
+            this.cmbEntidad.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbEntidad.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbEntidad.FormattingEnabled = true;
+            this.cmbEntidad.Items.AddRange(new object[] {
+            "Producto",
+            "Proveedor"});
+            this.cmbEntidad.Location = new System.Drawing.Point(90, 3);
+            this.cmbEntidad.Name = "cmbEntidad";
+            this.cmbEntidad.Size = new System.Drawing.Size(160, 29);
+            this.cmbEntidad.TabIndex = 31;
+            this.cmbEntidad.SelectedIndexChanged += new System.EventHandler(this.cmbEntidad_SelectedIndexChanged);
             // 
             // dataGridView1
             // 
@@ -167,8 +204,47 @@
             this.dataGridView1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.Size = new System.Drawing.Size(1400, 485);
+            this.dataGridView1.Size = new System.Drawing.Size(1400, 340);
             this.dataGridView1.TabIndex = 12;
+            this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dataGridView1.MultiSelect = false;
+            this.dataGridView1.ReadOnly = true;
+            this.dataGridView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
+            //
+            // lblDetalle
+            //
+            this.lblDetalle.AutoSize = true;
+            this.lblDetalle.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDetalle.Location = new System.Drawing.Point(16, 390);
+            this.lblDetalle.Name = "lblDetalle";
+            this.lblDetalle.Size = new System.Drawing.Size(220, 22);
+            this.lblDetalle.TabIndex = 24;
+            this.lblDetalle.Tag = "BITCAMB_LBL_DETALLE";
+            this.lblDetalle.Text = "Detalle del cambio (que):";
+            //
+            // txtDetalleCambio
+            //
+            this.txtDetalleCambio.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtDetalleCambio.Location = new System.Drawing.Point(16, 416);
+            this.txtDetalleCambio.Multiline = true;
+            this.txtDetalleCambio.ReadOnly = true;
+            this.txtDetalleCambio.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtDetalleCambio.Name = "txtDetalleCambio";
+            this.txtDetalleCambio.Size = new System.Drawing.Size(1400, 106);
+            this.txtDetalleCambio.TabIndex = 25;
+            //
+            // btnRestaurar
+            //
+            this.btnRestaurar.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnRestaurar.Location = new System.Drawing.Point(1469, 494);
+            this.btnRestaurar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnRestaurar.Name = "btnRestaurar";
+            this.btnRestaurar.Size = new System.Drawing.Size(222, 43);
+            this.btnRestaurar.TabIndex = 26;
+            this.btnRestaurar.Tag = "BITCAMB_BTN_RESTAURAR";
+            this.btnRestaurar.Text = "Restaurar este estado";
+            this.btnRestaurar.UseVisualStyleBackColor = true;
+            this.btnRestaurar.Click += new System.EventHandler(this.btnRestaurar_Click);
             // 
             // frm_BitacoraCambios
             // 
@@ -187,10 +263,16 @@
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.dataGridView1);
+            this.Controls.Add(this.lblEntidad);
+            this.Controls.Add(this.cmbEntidad);
+            this.Controls.Add(this.lblDetalle);
+            this.Controls.Add(this.txtDetalleCambio);
+            this.Controls.Add(this.btnRestaurar);
             this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "frm_BitacoraCambios";
             this.Text = "frm_BitacoraCambios";
             this.Load += new System.EventHandler(this.frm_BitacoraCambios_Load);
+            this.Activated += new System.EventHandler(this.frm_BitacoraCambios_Activated);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -211,5 +293,10 @@
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.Label lblEntidad;
+        private System.Windows.Forms.ComboBox cmbEntidad;
+        private System.Windows.Forms.Button btnRestaurar;
+        private System.Windows.Forms.Label lblDetalle;
+        private System.Windows.Forms.TextBox txtDetalleCambio;
     }
 }

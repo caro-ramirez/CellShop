@@ -17,8 +17,8 @@ namespace CellShop
         BLL_H.Administrador negAdmin = new BLL_H.Administrador();
         BLL_H.Carrito carrito = new BLL_H.Carrito();
         public static List<Cliente> clientes = new List<Cliente>();
-        public static List<Producto> productos= new List<Producto>();
-        
+        public static List<Producto> productos = new List<Producto>();
+
 
         Producto producto = new Producto();
         public frm_Carrito()
@@ -26,7 +26,8 @@ namespace CellShop
             InitializeComponent();
         }
 
-        private void Listar() {
+        private void Listar()
+        {
 
             clientes = negAdmin.ListarClientes();
         }
@@ -40,27 +41,29 @@ namespace CellShop
             {
                 cliente.c_dni = int.Parse(txtDNI.Text);
             }
-            else {  MessageBox.Show("Ingrese un DNI a buscar."); }
+            else { MessageBox.Show(Traductor.T("MSG_INGRESE_DNI_BUSCAR", "Ingrese un DNI a buscar.")); }
 
-            foreach (Cliente c in clientes) {
+            foreach (Cliente c in clientes)
+            {
                 if (cliente.c_dni == c.c_dni)
                 {
                     cliente = c;
                     encontrado = 1;
                 }
-                
+
             }
-            if (encontrado == 1) {
+            if (encontrado == 1)
+            {
                 txtDNI.Text = cliente.c_dni.ToString();
                 txtNombreCli.Text = cliente.c_nombre;
                 txtApellidoCli.Text = cliente.c_apellido;
             }
             else
             {
-                MessageBox.Show("El cliente no está registrado"); 
+                MessageBox.Show(Traductor.T("MSG_CLIENTE_NO_REGISTRADO", "El cliente no está registrado"));
             }
         }
-        
+
 
         private void frm_Carrito_Load(object sender, EventArgs e)
         {
@@ -84,7 +87,8 @@ namespace CellShop
 
         }
 
-        private void ColumnasNombre() {
+        private void ColumnasNombre()
+        {
 
             dataGridView2.Columns[0].HeaderText = "Categoria";
             dataGridView2.Columns[1].HeaderText = "Codigo";
@@ -94,7 +98,7 @@ namespace CellShop
         }
         private void btn_alta_Click(object sender, EventArgs e)
         {
-            
+
             if (txtDNI.Text != "")
             {
                 try
@@ -106,8 +110,8 @@ namespace CellShop
                     producto.precio = int.Parse(txtPrecio.Text.ToString());
                     producto.cod_producto = int.Parse(txtCodProd.Text.ToString());
                     producto.categoria = txtCategoria.Text;
-                    
-                    
+
+
 
                     carrito.AgregarProducto(producto);
 
@@ -115,16 +119,16 @@ namespace CellShop
                     dataGridView2.DataSource = carrito.ObtenerProductos();
                     ColumnasNombre();
                 }
-                catch { MessageBox.Show("Complete todos los campos"); }
+                catch { MessageBox.Show(Traductor.T("MSG_COMPLETE_CAMPOS", "Complete todos los campos")); }
             }
-            else { MessageBox.Show("Debe seleccionar un cliente antes de generar una venta."); }
+            else { MessageBox.Show(Traductor.T("MSG_SELECCIONE_CLIENTE_VENTA", "Debe seleccionar un cliente antes de generar una venta.")); }
 
-           
+
         }
 
         private void dataGridView1_SelectionChanged(object sender, EventArgs e)
         {
-           
+
         }
 
         private void button4_Click(object sender, EventArgs e)
@@ -144,7 +148,7 @@ namespace CellShop
             }
             if (encontrado == 1)
             {
-               
+
                 txtNombreProd.Text = producto.p_nombre;
                 txtCategoria.Text = producto.categoria;
                 txtPrecio.Text = producto.precio.ToString();
@@ -152,7 +156,7 @@ namespace CellShop
             }
             else
             {
-                MessageBox.Show("El producto no está registrado");
+                MessageBox.Show(Traductor.T("MSG_PRODUCTO_NO_REGISTRADO", "El producto no está registrado"));
             }
         }
 
@@ -170,11 +174,11 @@ namespace CellShop
 
 
                 // Asignar los valores a los campos de texto correspondientes
-                txtCodProd.Text = codProd ;
+                txtCodProd.Text = codProd;
                 txtNombreProd.Text = nombreProd;
                 txtCategoria.Text = categoriaProd;
                 txtPrecio.Text = precioProd;
-                
+
             }
         }
 
@@ -203,7 +207,7 @@ namespace CellShop
             dataGridView2.DataSource = null;
             //**************
 
-            MessageBox.Show("Pedido generado. Acerquese a la caja.");
+            MessageBox.Show(Traductor.T("MSG_PEDIDO_GENERADO", "Pedido generado. Acerquese a la caja."));
         }
 
         private void button5_Click(object sender, EventArgs e)
@@ -232,7 +236,7 @@ namespace CellShop
                 dataGridView2.DataSource = null;
                 dataGridView2.DataSource = carrito.ObtenerProductos();
             }
-            else { MessageBox.Show("Debe seleccionar un producto a eliminar."); }
+            else { MessageBox.Show(Traductor.T("MSG_SELECCIONE_PRODUCTO_ELIMINAR", "Debe seleccionar un producto a eliminar.")); }
 
             ColumnasNombre();
         }

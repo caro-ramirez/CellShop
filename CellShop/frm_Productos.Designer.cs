@@ -68,7 +68,7 @@
             this.btn_alta.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_alta.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btn_alta.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.btn_alta.Location = new System.Drawing.Point(1587, 109);
+            this.btn_alta.Location = new System.Drawing.Point(1304, 409);
             this.btn_alta.Name = "btn_alta";
             this.btn_alta.Size = new System.Drawing.Size(179, 41);
             this.btn_alta.TabIndex = 13;
@@ -80,11 +80,10 @@
             // button1
             // 
             this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(106)))), ((int)(((byte)(156)))), ((int)(((byte)(207)))));
-            this.button1.Enabled = false;
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button1.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button1.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.button1.Location = new System.Drawing.Point(1587, 165);
+            this.button1.Location = new System.Drawing.Point(1304, 465);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(179, 41);
             this.button1.TabIndex = 14;
@@ -99,7 +98,7 @@
             this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button2.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button2.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.button2.Location = new System.Drawing.Point(1587, 226);
+            this.button2.Location = new System.Drawing.Point(1304, 526);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(179, 41);
             this.button2.TabIndex = 15;
@@ -217,7 +216,7 @@
             this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button3.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button3.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.button3.Location = new System.Drawing.Point(1587, 286);
+            this.button3.Location = new System.Drawing.Point(1304, 586);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(179, 41);
             this.button3.TabIndex = 33;
@@ -250,7 +249,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1802, 473);
+            this.ClientSize = new System.Drawing.Size(1802, 656);
             this.Controls.Add(this.txtCodCambio);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.button3);
@@ -270,6 +269,7 @@
             this.Controls.Add(this.dataGridView1);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "frm_Productos";
+            this.Activated += new System.EventHandler(this.frm_Productos_Activated);
             this.Load += new System.EventHandler(this.frm_Productos_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);

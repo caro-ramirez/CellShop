@@ -19,45 +19,50 @@ namespace BLL_H
 
         public void Update(Sujeto sujeto)
         {
-            var controles = formulario.Controls;
-            foreach (var controlObject in controles)
+            TraducirControlYDescendientes(formulario);
+        }
+
+        /// <summary>
+        /// T05 - Antes esto solo miraba los controles de PRIMER NIVEL del formulario
+        /// (mas un par de casos especiales como GroupBox). Cualquier control dentro
+        /// de un Panel, un TabPage, o un GroupBox anidado dentro de otro control
+        /// nunca se traducia porque la recursion no bajaba mas de un nivel.
+        /// Ahora se recorre TODO el arbol de controles de forma genuinamente
+        /// recursiva: Panel, GroupBox, TabControl/TabPage, o cualquier otro
+        /// contenedor funcionan igual, porque todos heredan de Control y exponen
+        /// su propia coleccion Controls.
+        /// </summary>
+        private void TraducirControlYDescendientes(Control control)
+        {
+            // Casos especiales: estos no guardan sus elementos en Control.Controls,
+            // asi que hay que recorrerlos aparte (ToolStripItems y DataGridViewColumn
+            // no son Control).
+            if (control is MenuStrip menu)
             {
-                if (controlObject is MenuStrip)
+                var items = HelperStripMenu.GetToolStripMenuItemsRecursive(menu.Items);
+                items.ToList().ForEach(TraducirElementoSiSePuede);
+            }
+            else if (control is StatusStrip status)
+            {
+                var items = HelperStripMenu.GetStatusStripItems(status.Items);
+                items.ToList().ForEach(TraducirElementoSiSePuede);
+            }
+            else if (control is DataGridView grid)
+            {
+                foreach (DataGridViewColumn column in grid.Columns)
                 {
-                    var items = HelperStripMenu.GetToolStripMenuItemsRecursive(((MenuStrip)controlObject).Items);
-                    items.ToList().ForEach(t => TraducirElementoSiSePuede(t));
+                    TraducirElementoSiSePuede(column);
                 }
-                else if (controlObject is StatusStrip)
-                {
-                    var items = HelperStripMenu.GetStatusStripItems(((StatusStrip)controlObject).Items);
-                    items.ToList().ForEach(t => TraducirElementoSiSePuede(t));
-                }
-                else if (controlObject is DataGridView)
-                {
-                    var columns = (controlObject as DataGridView).Columns;
-                    foreach (DataGridViewColumn column in columns)
-                    {
-                        TraducirElementoSiSePuede(column);
-                    }
-                }
-                else if (controlObject is GroupBox)
-                {
-                    var controls = (controlObject as GroupBox).Controls;
-                    foreach (Control control in controls)
-                    {
-                        TraducirElementoSiSePuede(control);
-                    }
-                }
-                //else if (controlObject is Button) {
-
-                //    var items = (controlObject as Button).Text;
-                //    TraducirElementoSiSePuede(items);
-                //}
-
-                TraducirElementoSiSePuede(controlObject);
             }
 
-            TraducirElementoSiSePuede(formulario);
+            // Traducir el control actual (si tiene Tag + Text/HeaderText)
+            TraducirElementoSiSePuede(control);
+
+            // Bajar recursivamente a CUALQUIER hijo, sea cual sea el tipo de contenedor
+            foreach (Control hijo in control.Controls)
+            {
+                TraducirControlYDescendientes(hijo);
+            }
         }
 
         private void TraducirElementoSiSePuede(object elemento)
