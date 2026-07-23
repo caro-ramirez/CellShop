@@ -66,6 +66,7 @@
             this.ayudaEnLineaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.idiomaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.cargarIdiomaToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.comisionesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.statusStrip1.SuspendLayout();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -119,18 +120,7 @@
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
             this.menuStrip1.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.menuStrip1_ItemClicked);
-            // 
-            // loginToolStripMenuItem
-            // 
-            this.loginToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.iniciarSesionToolStripMenuItem,
-            this.cerrarSesionToolStripMenuItem});
-            this.loginToolStripMenuItem.Name = "loginToolStripMenuItem";
-            this.loginToolStripMenuItem.Size = new System.Drawing.Size(59, 26);
-            this.loginToolStripMenuItem.Tag = "1";
-            this.loginToolStripMenuItem.Text = "Login";
-            this.loginToolStripMenuItem.Click += new System.EventHandler(this.loginToolStripMenuItem_Click);
-            // 
+
             // iniciarSesionToolStripMenuItem
             // 
             this.iniciarSesionToolStripMenuItem.Name = "iniciarSesionToolStripMenuItem";
@@ -146,6 +136,16 @@
             this.cerrarSesionToolStripMenuItem.Tag = "12";
             this.cerrarSesionToolStripMenuItem.Text = "Cerrar Sesion";
             this.cerrarSesionToolStripMenuItem.Click += new System.EventHandler(this.cerrarSesionToolStripMenuItem_Click);
+            // 
+            // loginToolStripMenuItem
+            // 
+            this.loginToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.iniciarSesionToolStripMenuItem,
+            this.cerrarSesionToolStripMenuItem});
+            this.loginToolStripMenuItem.Name = "loginToolStripMenuItem";
+            this.loginToolStripMenuItem.Size = new System.Drawing.Size(83, 26);
+            this.loginToolStripMenuItem.Tag = "1";
+            this.loginToolStripMenuItem.Text = "Login";
             // 
             // gestionGeneralToolStripMenuItem
             // 
@@ -171,10 +171,9 @@
             this.crearModificarToolStripMenuItem,
             this.desbloquearToolStripMenuItem});
             this.especialidadesToolStripMenuItem1.Name = "especialidadesToolStripMenuItem1";
-            this.especialidadesToolStripMenuItem1.Size = new System.Drawing.Size(206, 26);
+            this.especialidadesToolStripMenuItem1.Size = new System.Drawing.Size(200, 26);
             this.especialidadesToolStripMenuItem1.Tag = "22";
             this.especialidadesToolStripMenuItem1.Text = "Usuarios";
-            this.especialidadesToolStripMenuItem1.Click += new System.EventHandler(this.especialidadesToolStripMenuItem1_Click);
             // 
             // crearModificarToolStripMenuItem
             // 
@@ -195,7 +194,7 @@
             // gestionPermisosToolStripMenuItem
             // 
             this.gestionPermisosToolStripMenuItem.Name = "gestionPermisosToolStripMenuItem";
-            this.gestionPermisosToolStripMenuItem.Size = new System.Drawing.Size(206, 26);
+            this.gestionPermisosToolStripMenuItem.Size = new System.Drawing.Size(232, 26);
             this.gestionPermisosToolStripMenuItem.Tag = "23";
             this.gestionPermisosToolStripMenuItem.Text = "Gestion Permisos";
             this.gestionPermisosToolStripMenuItem.Click += new System.EventHandler(this.gestionPermisosToolStripMenuItem_Click);
@@ -203,7 +202,7 @@
             // verBitacoraToolStripMenuItem
             // 
             this.verBitacoraToolStripMenuItem.Name = "verBitacoraToolStripMenuItem";
-            this.verBitacoraToolStripMenuItem.Size = new System.Drawing.Size(206, 26);
+            this.verBitacoraToolStripMenuItem.Size = new System.Drawing.Size(232, 26);
             this.verBitacoraToolStripMenuItem.Tag = "24";
             this.verBitacoraToolStripMenuItem.Text = "Bitacora";
             this.verBitacoraToolStripMenuItem.Click += new System.EventHandler(this.verBitacoraToolStripMenuItem_Click);
@@ -211,7 +210,7 @@
             // bitacoraCambiosToolStripMenuItem
             // 
             this.bitacoraCambiosToolStripMenuItem.Name = "bitacoraCambiosToolStripMenuItem";
-            this.bitacoraCambiosToolStripMenuItem.Size = new System.Drawing.Size(206, 26);
+            this.bitacoraCambiosToolStripMenuItem.Size = new System.Drawing.Size(232, 26);
             this.bitacoraCambiosToolStripMenuItem.Tag = "MENU_BITACORA_CAMBIOS";
             this.bitacoraCambiosToolStripMenuItem.Text = "Bitacora Cambios";
             this.bitacoraCambiosToolStripMenuItem.Click += new System.EventHandler(this.bitacoraCambiosToolStripMenuItem_Click);
@@ -219,27 +218,27 @@
             // respaldosToolStripMenuItem
             // 
             this.respaldosToolStripMenuItem.Name = "respaldosToolStripMenuItem";
-            this.respaldosToolStripMenuItem.Size = new System.Drawing.Size(206, 26);
+            this.respaldosToolStripMenuItem.Size = new System.Drawing.Size(232, 26);
             this.respaldosToolStripMenuItem.Tag = "MENU_RESPALDOS";
             this.respaldosToolStripMenuItem.Text = "Respaldos";
             this.respaldosToolStripMenuItem.Click += new System.EventHandler(this.respaldosToolStripMenuItem_Click);
             // 
             // dVToolStripMenuItem
             // 
-            this.dVToolStripMenuItem.Name = "dVToolStripMenuItem";
-            this.dVToolStripMenuItem.Size = new System.Drawing.Size(206, 26);
-            this.dVToolStripMenuItem.Enabled = false;
             this.dVToolStripMenuItem.AccessibleDescription = "10";
+            this.dVToolStripMenuItem.Enabled = false;
+            this.dVToolStripMenuItem.Name = "dVToolStripMenuItem";
+            this.dVToolStripMenuItem.Size = new System.Drawing.Size(232, 26);
             this.dVToolStripMenuItem.Tag = "MENU_DV";
             this.dVToolStripMenuItem.Text = "DV";
             this.dVToolStripMenuItem.Click += new System.EventHandler(this.dVToolStripMenuItem_Click);
-            //
+            // 
             // reverificarIntegridadToolStripMenuItem
-            //
-            this.reverificarIntegridadToolStripMenuItem.Name = "reverificarIntegridadToolStripMenuItem";
-            this.reverificarIntegridadToolStripMenuItem.Size = new System.Drawing.Size(206, 26);
-            this.reverificarIntegridadToolStripMenuItem.Enabled = false;
+            // 
             this.reverificarIntegridadToolStripMenuItem.AccessibleDescription = "10";
+            this.reverificarIntegridadToolStripMenuItem.Enabled = false;
+            this.reverificarIntegridadToolStripMenuItem.Name = "reverificarIntegridadToolStripMenuItem";
+            this.reverificarIntegridadToolStripMenuItem.Size = new System.Drawing.Size(232, 26);
             this.reverificarIntegridadToolStripMenuItem.Tag = "MENU_REVERIFICAR";
             this.reverificarIntegridadToolStripMenuItem.Text = "Re-verificar integridad";
             this.reverificarIntegridadToolStripMenuItem.Click += new System.EventHandler(this.reverificarIntegridadToolStripMenuItem_Click);
@@ -247,23 +246,10 @@
             // serializarToolStripMenuItem
             // 
             this.serializarToolStripMenuItem.Name = "serializarToolStripMenuItem";
-            this.serializarToolStripMenuItem.Size = new System.Drawing.Size(206, 26);
+            this.serializarToolStripMenuItem.Size = new System.Drawing.Size(232, 26);
             this.serializarToolStripMenuItem.Tag = "MENU_SERIALIZAR";
             this.serializarToolStripMenuItem.Text = "Serializar";
             this.serializarToolStripMenuItem.Click += new System.EventHandler(this.serializarToolStripMenuItem_Click);
-            // 
-            // turnosToolStripMenuItem
-            // 
-            this.turnosToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.productosToolStripMenuItem,
-            this.clientesToolStripMenuItem,
-            this.proveedoresToolStripMenuItem});
-            this.turnosToolStripMenuItem.Enabled = false;
-            this.turnosToolStripMenuItem.Name = "turnosToolStripMenuItem";
-            this.turnosToolStripMenuItem.Size = new System.Drawing.Size(83, 26);
-            this.turnosToolStripMenuItem.Tag = "3";
-            this.turnosToolStripMenuItem.Text = "Maestros";
-            this.turnosToolStripMenuItem.Click += new System.EventHandler(this.turnosToolStripMenuItem_Click);
             // 
             // productosToolStripMenuItem
             // 
@@ -289,16 +275,26 @@
             this.proveedoresToolStripMenuItem.Text = "Proveedores";
             this.proveedoresToolStripMenuItem.Click += new System.EventHandler(this.proveedoresToolStripMenuItem_Click);
             // 
+            // turnosToolStripMenuItem
+            // 
+            this.turnosToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.productosToolStripMenuItem,
+            this.clientesToolStripMenuItem,
+            this.proveedoresToolStripMenuItem});
+            this.turnosToolStripMenuItem.Enabled = false;
+            this.turnosToolStripMenuItem.Name = "turnosToolStripMenuItem";
+            this.turnosToolStripMenuItem.Size = new System.Drawing.Size(83, 26);
+            this.turnosToolStripMenuItem.Tag = "3";
+            this.turnosToolStripMenuItem.Text = "Maestros";
+            // 
             // menuUsuario
             // 
             this.menuUsuario.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.altaToolStripMenuItem});
-            this.menuUsuario.Enabled = false;
             this.menuUsuario.Name = "menuUsuario";
-            this.menuUsuario.Size = new System.Drawing.Size(73, 26);
+            this.menuUsuario.Size = new System.Drawing.Size(83, 26);
             this.menuUsuario.Tag = "4";
             this.menuUsuario.Text = "Usuario";
-            this.menuUsuario.Click += new System.EventHandler(this.altaMedicoToolStripMenuItem_Click);
             // 
             // altaToolStripMenuItem
             // 
@@ -308,25 +304,13 @@
             this.altaToolStripMenuItem.Text = "Cambiar Clave";
             this.altaToolStripMenuItem.Click += new System.EventHandler(this.altaToolStripMenuItem_Click);
             // 
-            // pacientesToolStripMenuItem
-            // 
-            this.pacientesToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.altaToolStripMenuItem1,
-            this.facturarToolStripMenuItem,
-            this.despacharToolStripMenuItem});
-            this.pacientesToolStripMenuItem.Enabled = false;
-            this.pacientesToolStripMenuItem.Name = "pacientesToolStripMenuItem";
-            this.pacientesToolStripMenuItem.Size = new System.Drawing.Size(67, 26);
-            this.pacientesToolStripMenuItem.Tag = "5";
-            this.pacientesToolStripMenuItem.Text = "Ventas";
-            this.pacientesToolStripMenuItem.Click += new System.EventHandler(this.pacientesToolStripMenuItem_Click);
             // 
             // altaToolStripMenuItem1
             // 
             this.altaToolStripMenuItem1.Name = "altaToolStripMenuItem1";
             this.altaToolStripMenuItem1.Size = new System.Drawing.Size(163, 26);
             this.altaToolStripMenuItem1.Tag = "51";
-            this.altaToolStripMenuItem1.Text = "Carrito";
+            this.altaToolStripMenuItem1.Text = "Generar Pedido de Venta";
             this.altaToolStripMenuItem1.Click += new System.EventHandler(this.altaToolStripMenuItem1_Click);
             // 
             // facturarToolStripMenuItem
@@ -334,7 +318,7 @@
             this.facturarToolStripMenuItem.Name = "facturarToolStripMenuItem";
             this.facturarToolStripMenuItem.Size = new System.Drawing.Size(163, 26);
             this.facturarToolStripMenuItem.Tag = "52";
-            this.facturarToolStripMenuItem.Text = "Facturar";
+            this.facturarToolStripMenuItem.Text = "Cobrar Venta";
             this.facturarToolStripMenuItem.Click += new System.EventHandler(this.facturarToolStripMenuItem_Click);
             // 
             // despacharToolStripMenuItem
@@ -344,6 +328,19 @@
             this.despacharToolStripMenuItem.Tag = "53";
             this.despacharToolStripMenuItem.Text = "Despachar";
             this.despacharToolStripMenuItem.Click += new System.EventHandler(this.despacharToolStripMenuItem_Click);
+            this.despacharToolStripMenuItem.Visible = false;
+            // 
+            // pacientesToolStripMenuItem
+            // 
+            this.pacientesToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.altaToolStripMenuItem1,
+            this.facturarToolStripMenuItem,
+            this.despacharToolStripMenuItem});
+            this.pacientesToolStripMenuItem.Enabled = false;
+            this.pacientesToolStripMenuItem.Name = "pacientesToolStripMenuItem";
+            this.pacientesToolStripMenuItem.Size = new System.Drawing.Size(69, 26);
+            this.pacientesToolStripMenuItem.Tag = "5";
+            this.pacientesToolStripMenuItem.Text = "Ventas";
             // 
             // atencionToolStripMenuItem
             // 
@@ -361,7 +358,7 @@
             this.medicoClinicoToolStripMenuItem.Name = "medicoClinicoToolStripMenuItem";
             this.medicoClinicoToolStripMenuItem.Size = new System.Drawing.Size(210, 26);
             this.medicoClinicoToolStripMenuItem.Tag = "61";
-            this.medicoClinicoToolStripMenuItem.Text = "Orden de Compra";
+            this.medicoClinicoToolStripMenuItem.Text = "Generar Pedido de Compra";
             this.medicoClinicoToolStripMenuItem.Click += new System.EventHandler(this.medicoClinicoToolStripMenuItem_Click);
             // 
             // facturasRecibidasToolStripMenuItem
@@ -369,14 +366,15 @@
             this.facturasRecibidasToolStripMenuItem.Name = "facturasRecibidasToolStripMenuItem";
             this.facturasRecibidasToolStripMenuItem.Size = new System.Drawing.Size(210, 26);
             this.facturasRecibidasToolStripMenuItem.Tag = "MENU_COMPRAR";
-            this.facturasRecibidasToolStripMenuItem.Text = "Comprar";
+            this.facturasRecibidasToolStripMenuItem.Text = "Pagar Pedido de Compra";
             this.facturasRecibidasToolStripMenuItem.Click += new System.EventHandler(this.facturasRecibidasToolStripMenuItem_Click);
             // 
             // reportesToolStripMenuItem
             // 
             this.reportesToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.rep1ToolStripMenuItem,
-            this.rep2ToolStripMenuItem});
+            this.rep2ToolStripMenuItem,
+            this.comisionesToolStripMenuItem});
             this.reportesToolStripMenuItem.Enabled = false;
             this.reportesToolStripMenuItem.Name = "reportesToolStripMenuItem";
             this.reportesToolStripMenuItem.Size = new System.Drawing.Size(81, 26);
@@ -386,24 +384,23 @@
             // rep1ToolStripMenuItem
             // 
             this.rep1ToolStripMenuItem.Name = "rep1ToolStripMenuItem";
-            this.rep1ToolStripMenuItem.Size = new System.Drawing.Size(185, 26);
+            this.rep1ToolStripMenuItem.Size = new System.Drawing.Size(262, 26);
             this.rep1ToolStripMenuItem.Tag = "71";
-            this.rep1ToolStripMenuItem.Text = "Reporte RFN1";
+            this.rep1ToolStripMenuItem.Text = "Reporte de Ventas";
             this.rep1ToolStripMenuItem.Click += new System.EventHandler(this.rep1ToolStripMenuItem_Click);
             // 
             // rep2ToolStripMenuItem
             // 
             this.rep2ToolStripMenuItem.Name = "rep2ToolStripMenuItem";
-            this.rep2ToolStripMenuItem.Size = new System.Drawing.Size(185, 26);
+            this.rep2ToolStripMenuItem.Size = new System.Drawing.Size(262, 26);
             this.rep2ToolStripMenuItem.Tag = "72";
-            this.rep2ToolStripMenuItem.Text = "Reporte RFN2";
+            this.rep2ToolStripMenuItem.Text = "Reporte de Compras";
             this.rep2ToolStripMenuItem.Click += new System.EventHandler(this.rep2ToolStripMenuItem_Click);
             // 
             // ayudaToolStripMenuItem
             // 
             this.ayudaToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.ayudaEnLineaToolStripMenuItem});
-            this.ayudaToolStripMenuItem.Enabled = false;
             this.ayudaToolStripMenuItem.Name = "ayudaToolStripMenuItem";
             this.ayudaToolStripMenuItem.Size = new System.Drawing.Size(64, 26);
             this.ayudaToolStripMenuItem.Tag = "8";
@@ -415,6 +412,7 @@
             this.ayudaEnLineaToolStripMenuItem.Size = new System.Drawing.Size(193, 26);
             this.ayudaEnLineaToolStripMenuItem.Tag = "MENU_AYUDA_EN_LINEA";
             this.ayudaEnLineaToolStripMenuItem.Text = "Ayuda en Linea";
+            this.ayudaEnLineaToolStripMenuItem.Click += new System.EventHandler(this.ayudaEnLineaToolStripMenuItem_Click);
             // 
             // idiomaToolStripMenuItem
             // 
@@ -427,15 +425,19 @@
             // 
             // cargarIdiomaToolStripMenuItem
             // 
-            // T06 - unico submenu de Idioma: antes existian "Cargar Idioma" y
-            // "Modificar Idioma" por separado; ahora ambas pantallas estan
-            // fusionadas en una sola (CargarIdioma), que crea el idioma y
-            // permite traducir sus etiquetas en el mismo formulario.
             this.cargarIdiomaToolStripMenuItem.Name = "cargarIdiomaToolStripMenuItem";
-            this.cargarIdiomaToolStripMenuItem.Size = new System.Drawing.Size(224, 26);
+            this.cargarIdiomaToolStripMenuItem.Size = new System.Drawing.Size(220, 26);
             this.cargarIdiomaToolStripMenuItem.Tag = "91";
             this.cargarIdiomaToolStripMenuItem.Text = "Crear nuevo idioma";
             this.cargarIdiomaToolStripMenuItem.Click += new System.EventHandler(this.cargarIdiomaToolStripMenuItem_Click);
+            // 
+            // comisionesToolStripMenuItem
+            // 
+            this.comisionesToolStripMenuItem.Name = "comisionesToolStripMenuItem";
+            this.comisionesToolStripMenuItem.Size = new System.Drawing.Size(262, 26);
+            this.comisionesToolStripMenuItem.Tag = "73";
+            this.comisionesToolStripMenuItem.Text = "Liquidacion de comisiones";
+            this.comisionesToolStripMenuItem.Click += new System.EventHandler(this.comisionesToolStripMenuItem_Click);
             // 
             // frm_Menu
             // 
@@ -505,7 +507,6 @@
         private System.Windows.Forms.ToolStripMenuItem serializarToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem ayudaEnLineaToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem bitacoraCambiosToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem comisionesToolStripMenuItem;
     }
 }
-
-

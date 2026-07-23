@@ -263,11 +263,41 @@ namespace CellShop
 
         }
 
+        // D02 - Ayuda en Linea: abre el archivo de ayuda HTML local (organizado por
+        // funcionalidad) en el navegador predeterminado del usuario.
+        private void ayudaEnLineaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string rutaAyuda = System.IO.Path.Combine(Application.StartupPath, "ayuda.html");
+
+                if (System.IO.File.Exists(rutaAyuda))
+                {
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                    {
+                        FileName = rutaAyuda,
+                        UseShellExecute = true
+                    });
+                }
+                else
+                {
+                    MessageBox.Show(Traductor.T("MSG_AYUDA_NO_ENCONTRADA",
+                        "No se encontro el archivo de ayuda. Verifique que la carpeta 'Ayuda' este junto al ejecutable."));
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(Traductor.T("MSG_ERROR_ABRIR_AYUDA", "No se pudo abrir la ayuda: ") + ex.Message);
+            }
+        }
+
         private void medicoClinicoToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frm_Compra frm = new frm_Compra();
-            frm.StartPosition = FormStartPosition.CenterParent;
-            frm.ShowDialog();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
+            frm.Show();
         }
 
         private void Form1_Enter(object sender, EventArgs e)
@@ -589,6 +619,14 @@ namespace CellShop
         private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
 
+        }
+        private void comisionesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frm_Comisiones frm = new frm_Comisiones();
+            frm.MdiParent = this;
+            frm.WindowState = FormWindowState.Maximized;
+            frm.Text = "";
+            frm.Show();
         }
     }
 }

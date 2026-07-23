@@ -1,4 +1,5 @@
-﻿using Services;
+﻿using PdfSharp.Fonts;
+using Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,6 +16,8 @@ namespace CellShop
         [STAThread]
         static void Main()
         {
+            GlobalFontSettings.FontResolver = new SystemFontResolver();
+
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new frm_Login());

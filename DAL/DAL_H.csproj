@@ -50,11 +50,14 @@
     <Compile Include="MP_ADMINISTRADOR.cs" />
     <Compile Include="MP_BITACORA.cs" />
     <Compile Include="MP_CLIENTE.cs" />
+    <Compile Include="MP_COMISIONES.cs" />
     <Compile Include="MP_COMPRAS.cs" />
     <Compile Include="MP_GESTOR_PERMISOS.cs" />
     <Compile Include="MP_GESTOR_ROLES.cs" />
     <Compile Include="MP_LOGIN.cs" />
     <Compile Include="MP_MEDICO.cs" />
+    <Compile Include="MP_PEDIDO_COMPRA.cs" />
+    <Compile Include="MP_PEDIDO_VENTA.cs" />
     <Compile Include="MP_PERMISO.cs" />
     <Compile Include="MP_PERMISOS.cs" />
     <Compile Include="MP_PRODUCTO.cs" />

@@ -52,8 +52,11 @@
             this.btn_alta = new System.Windows.Forms.Button();
             this.dataGridView2 = new System.Windows.Forms.DataGridView();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.labelProveedores = new System.Windows.Forms.Label();
+            this.dataGridViewProveedores = new System.Windows.Forms.DataGridView();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewProveedores)).BeginInit();
             this.SuspendLayout();
             // 
             // button5
@@ -67,7 +70,7 @@
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(238, 38);
             this.button5.TabIndex = 97;
-            this.button5.Tag = "514";
+            this.button5.Tag = "614";
             this.button5.Text = "Registrar Proveedor";
             this.button5.UseVisualStyleBackColor = false;
             // 
@@ -77,12 +80,12 @@
             this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button4.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button4.ForeColor = System.Drawing.SystemColors.Control;
-            this.button4.Location = new System.Drawing.Point(13, 578);
+            this.button4.Location = new System.Drawing.Point(7, 578);
             this.button4.Margin = new System.Windows.Forms.Padding(4);
             this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(187, 38);
+            this.button4.Size = new System.Drawing.Size(216, 38);
             this.button4.TabIndex = 96;
-            this.button4.Tag = "520";
+            this.button4.Tag = "620";
             this.button4.Text = "Buscar Producto";
             this.button4.UseVisualStyleBackColor = false;
             this.button4.Click += new System.EventHandler(this.button4_Click);
@@ -93,12 +96,12 @@
             this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button3.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button3.ForeColor = System.Drawing.SystemColors.Control;
-            this.button3.Location = new System.Drawing.Point(208, 626);
+            this.button3.Location = new System.Drawing.Point(231, 626);
             this.button3.Margin = new System.Windows.Forms.Padding(4);
             this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(187, 39);
+            this.button3.Size = new System.Drawing.Size(215, 39);
             this.button3.TabIndex = 95;
-            this.button3.Tag = "523";
+            this.button3.Tag = "623";
             this.button3.Text = "Solicitar Cotizacion";
             this.button3.UseVisualStyleBackColor = false;
             this.button3.Click += new System.EventHandler(this.button3_Click);
@@ -112,7 +115,7 @@
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(52, 22);
             this.label9.TabIndex = 94;
-            this.label9.Tag = "525";
+            this.label9.Tag = "625";
             this.label9.Text = "Carrito";
             // 
             // label8
@@ -124,7 +127,7 @@
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(73, 22);
             this.label8.TabIndex = 93;
-            this.label8.Tag = "524";
+            this.label8.Tag = "624";
             this.label8.Text = "Productos";
             // 
             // button1
@@ -133,12 +136,12 @@
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button1.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button1.ForeColor = System.Drawing.SystemColors.Control;
-            this.button1.Location = new System.Drawing.Point(13, 628);
+            this.button1.Location = new System.Drawing.Point(7, 628);
             this.button1.Margin = new System.Windows.Forms.Padding(4);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(187, 38);
+            this.button1.Size = new System.Drawing.Size(216, 38);
             this.button1.TabIndex = 92;
-            this.button1.Tag = "522";
+            this.button1.Tag = "622";
             this.button1.Text = "Quitar Producto";
             this.button1.UseVisualStyleBackColor = false;
             this.button1.Click += new System.EventHandler(this.button1_Click);
@@ -161,7 +164,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(71, 22);
             this.label4.TabIndex = 90;
-            this.label4.Tag = "519";
+            this.label4.Tag = "619";
             this.label4.Text = "Categoria";
             // 
             // txtPrecio
@@ -182,7 +185,7 @@
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(50, 22);
             this.label5.TabIndex = 88;
-            this.label5.Tag = "518";
+            this.label5.Tag = "618";
             this.label5.Text = "Precio";
             // 
             // txtNombreProd
@@ -203,7 +206,7 @@
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(122, 22);
             this.label6.TabIndex = 86;
-            this.label6.Tag = "517";
+            this.label6.Tag = "617";
             this.label6.Text = "Nombre Producto";
             // 
             // txtCodProd
@@ -224,7 +227,7 @@
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(115, 22);
             this.label7.TabIndex = 84;
-            this.label7.Tag = "516";
+            this.label7.Tag = "616";
             this.label7.Text = "Codigo Producto";
             // 
             // txtApellidoCli
@@ -245,7 +248,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(141, 22);
             this.label2.TabIndex = 82;
-            this.label2.Tag = "513";
+            this.label2.Tag = "613";
             this.label2.Text = "Categoria Proveedor";
             // 
             // txtNombreCli
@@ -266,7 +269,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(132, 22);
             this.label1.TabIndex = 80;
-            this.label1.Tag = "512";
+            this.label1.Tag = "612";
             this.label1.Text = "Nombre Proveedor";
             // 
             // txtDNI
@@ -287,7 +290,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(125, 22);
             this.label3.TabIndex = 78;
-            this.label3.Tag = "511";
+            this.label3.Tag = "611";
             this.label3.Text = "Codigo Proveedor";
             // 
             // button2
@@ -301,7 +304,7 @@
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(238, 38);
             this.button2.TabIndex = 77;
-            this.button2.Tag = "515";
+            this.button2.Tag = "615";
             this.button2.Text = "Buscar Proveedor";
             this.button2.UseVisualStyleBackColor = false;
             this.button2.Click += new System.EventHandler(this.button2_Click);
@@ -312,12 +315,12 @@
             this.btn_alta.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btn_alta.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btn_alta.ForeColor = System.Drawing.SystemColors.Control;
-            this.btn_alta.Location = new System.Drawing.Point(208, 578);
+            this.btn_alta.Location = new System.Drawing.Point(231, 578);
             this.btn_alta.Margin = new System.Windows.Forms.Padding(4);
             this.btn_alta.Name = "btn_alta";
-            this.btn_alta.Size = new System.Drawing.Size(187, 38);
+            this.btn_alta.Size = new System.Drawing.Size(215, 38);
             this.btn_alta.TabIndex = 76;
-            this.btn_alta.Tag = "521";
+            this.btn_alta.Tag = "621";
             this.btn_alta.Text = "Agregar Producto";
             this.btn_alta.UseVisualStyleBackColor = false;
             this.btn_alta.Click += new System.EventHandler(this.btn_alta_Click);
@@ -350,11 +353,39 @@
             this.dataGridView1.TabIndex = 74;
             this.dataGridView1.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
             // 
+            // labelProveedores
+            // 
+            this.labelProveedores.AutoSize = true;
+            this.labelProveedores.Font = new System.Drawing.Font("Arial Narrow", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelProveedores.Location = new System.Drawing.Point(11, 685);
+            this.labelProveedores.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.labelProveedores.Name = "labelProveedores";
+            this.labelProveedores.Size = new System.Drawing.Size(94, 22);
+            this.labelProveedores.TabIndex = 98;
+            this.labelProveedores.Tag = "626";
+            this.labelProveedores.Text = "Proveedores";
+            // 
+            // dataGridViewProveedores
+            // 
+            this.dataGridViewProveedores.AllowUserToAddRows = false;
+            this.dataGridViewProveedores.AllowUserToDeleteRows = false;
+            this.dataGridViewProveedores.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridViewProveedores.Location = new System.Drawing.Point(15, 710);
+            this.dataGridViewProveedores.Margin = new System.Windows.Forms.Padding(4);
+            this.dataGridViewProveedores.Name = "dataGridViewProveedores";
+            this.dataGridViewProveedores.ReadOnly = true;
+            this.dataGridViewProveedores.RowHeadersWidth = 51;
+            this.dataGridViewProveedores.Size = new System.Drawing.Size(1169, 200);
+            this.dataGridViewProveedores.TabIndex = 99;
+            this.dataGridViewProveedores.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridViewProveedores_CellClick);
+            // 
             // frm_Compra
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1215, 684);
+            this.ClientSize = new System.Drawing.Size(1215, 940);
+            this.Controls.Add(this.labelProveedores);
+            this.Controls.Add(this.dataGridViewProveedores);
             this.Controls.Add(this.button5);
             this.Controls.Add(this.button4);
             this.Controls.Add(this.button3);
@@ -379,12 +410,12 @@
             this.Controls.Add(this.btn_alta);
             this.Controls.Add(this.dataGridView2);
             this.Controls.Add(this.dataGridView1);
-            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "frm_Compra";
             this.Text = "frm_Compra";
             this.Load += new System.EventHandler(this.frm_Compra_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewProveedores)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -416,5 +447,7 @@
         private System.Windows.Forms.Button btn_alta;
         private System.Windows.Forms.DataGridView dataGridView2;
         private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.Label labelProveedores;
+        private System.Windows.Forms.DataGridView dataGridViewProveedores;
     }
 }

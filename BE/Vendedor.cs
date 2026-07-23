@@ -17,7 +17,5 @@ namespace BE_H
             set { IdVendedor = value; }
         }
 
-
-
     }
 }

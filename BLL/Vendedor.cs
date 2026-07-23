@@ -10,12 +10,12 @@ namespace BLL_H
 {
     public class Vendedor
     {
-        public void GenerarVenta(Venta venta) { 
-        
+        public void GenerarVenta(Venta venta)
+        {
             MP_VENTAS mp = new MP_VENTAS();
 
             mp.Insertar(venta);
         }
-
     }
 }
+

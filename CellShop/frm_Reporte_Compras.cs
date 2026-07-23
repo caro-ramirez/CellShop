@@ -44,10 +44,10 @@ namespace CellShop
                     XFont font = new XFont("Arial", 12);
 
                     // Agregar encabezado
-                    gfx.DrawString("Reporte de Compras", font, XBrushes.Black, new XRect(0, 10, page.Width, 20), XStringFormats.Center);
+                    gfx.DrawString("Reporte de compras a proveedores", font, XBrushes.Black, new XRect(0, 10, page.Width, 20), XStringFormats.Center);
 
                     // Agregar nombre de la empresa y dirección
-                    gfx.DrawString("Farmacia CO\nCalle Simple 123", font, XBrushes.Black, new XRect(0, 30, page.Width, 40), XStringFormats.Center);
+                    gfx.DrawString("CellShop", font, XBrushes.Black, new XRect(0, 30, page.Width, 40), XStringFormats.Center);
 
                     // Agregar fecha del reporte
                     string fechaReporte = $"Fecha del Reporte: {DateTime.Now.ToString("dd/MM/yyyy")}";
@@ -58,7 +58,7 @@ namespace CellShop
                     gfx.DrawString(" ", font, XBrushes.Black, new XRect(0, 60 + espacioDespuesDeFecha, page.Width, 20), XStringFormats.Center);
 
                     // Agregar imagen en la esquina superior derecha
-                    XImage image = XImage.FromFile("C:\\Users\\Kev\\Downloads\\Facu\\Diploma\\logo_farmacia.png"); // Reemplaza con la ruta de tu imagen
+                    XImage image = XImage.FromFile("C:\\Users\\caror\\source\\repos\\Ramirez\\CellShop\\img\\2.png"); // Reemplaza con la ruta de tu imagen
                     double imageWidth = 100; // Ajusta el ancho de la imagen según tus necesidades
                     double imageHeight = imageWidth * image.PixelHeight / image.PixelWidth;
                     gfx.DrawImage(image, page.Width - imageWidth - 20, 10, imageWidth, imageHeight);

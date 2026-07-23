@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ayuda - CellShop</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; margin: 0; display: flex; color: #222; }
+  nav { width: 220px; background: #1d3a5f; min-height: 100vh; padding: 20px 0; box-sizing: border-box; }
+  nav a { display: block; color: #eaf1fb; padding: 10px 20px; text-decoration: none; font-size: 14px; }
+  nav a:hover { background: #2c5686; }
+  main { padding: 30px 40px; max-width: 780px; }
+  h1 { font-size: 22px; border-bottom: 2px solid #1d3a5f; padding-bottom: 8px; }
+  h2 { font-size: 18px; color: #1d3a5f; margin-top: 40px; }
+  ol, ul { line-height: 1.7; }
+  code { background: #f0f0f0; padding: 1px 5px; border-radius: 3px; }
+  .tip { background: #eaf3de; border-left: 4px solid #639922; padding: 10px 16px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#login">Iniciar sesion</a>
+  <a href="#roles">Roles y permisos</a>
+  <a href="#idiomas">Idiomas</a>
+  <a href="#compra">Generar pedido de compra</a>
+  <a href="#pagar-compra">Pagar pedido de compra</a>
+  <a href="#venta">Generar pedido de venta</a>
+  <a href="#cobrar-venta">Cobrar venta</a>
+  <a href="#comisiones">Liquidacion de comisiones</a>
+  <a href="#bitacora">Bitacora y control de cambios</a>
+  <a href="#dv">Verificacion de integridad (DV)</a>
+</nav>
+<main>
+<h1>Ayuda de CellShop</h1>
+<p>Esta guia cubre las funcionalidades mas relevantes del sistema. Usa el menu de la izquierda para ir directo a la seccion que necesitas.</p>
+
+<h2 id="login">Iniciar sesion</h2>
+<ol>
+  <li>Ingresa tu usuario y contrasena en la pantalla de Login.</li>
+  <li>Si te equivocas la contrasena 3 veces seguidas, tu cuenta queda bloqueada. Pedile a un Administrador que te desbloquee desde Administrador &gt; Usuarios &gt; Desbloquear.</li>
+</ol>
+
+<h2 id="roles">Roles y permisos</h2>
+<p>Cada usuario tiene un rol (por ejemplo Vendedor, Gerente o Administrador). El rol determina que opciones del menu puede usar. Los roles y sus permisos se configuran desde Administrador &gt; Gestion Permisos (requiere ser Administrador).</p>
+
+<h2 id="idiomas">Cambiar el idioma</h2>
+<p>Desde el combo de idioma, arriba a la derecha, podes cambiar el idioma de toda la interfaz al instante, sin reiniciar la aplicacion.</p>
+
+<h2 id="compra">Generar pedido de compra</h2>
+<ol>
+  <li>Anda a Compras &gt; Generar Pedido de Compra.</li>
+  <li>Elegi un proveedor de la grilla (o busca por codigo).</li>
+  <li>Elegi un producto de la grilla, indica la cantidad agregando el producto tantas veces como unidades necesites, y hace clic en Agregar Producto.</li>
+  <li>Repeti con mas productos si hace falta.</li>
+  <li>Hace clic en Confeccionar Pedido. El pedido queda "Pendiente" hasta que se pague.</li>
+</ol>
+
+<h2 id="pagar-compra">Pagar un pedido de compra</h2>
+<ol>
+  <li>Anda a Compras &gt; Pagar Pedido de Compra.</li>
+  <li>Elegi el pedido pendiente del combo (se identifica por proveedor, numero y monto).</li>
+  <li>Revisa el detalle y hace clic en Pagar Factura.</li>
+</ol>
+<div class="tip">Al pagar, el stock de cada producto se actualiza automaticamente. No hace falta modificarlo a mano.</div>
+
+<h2 id="venta">Generar pedido de venta</h2>
+<ol>
+  <li>Anda a Ventas &gt; Generar Pedido de Venta.</li>
+  <li>Buscar o registrar al cliente por su DNI.</li>
+  <li>Agrega los productos que va a llevar, con sus cantidades.</li>
+  <li>Hace clic en Confeccionar Pedido. Si no hay stock suficiente de algun producto, el sistema te avisa y no genera el pedido.</li>
+</ol>
+
+<h2 id="cobrar-venta">Cobrar una venta</h2>
+<ol>
+  <li>Anda a Ventas &gt; Cobrar Venta.</li>
+  <li>Busca el pedido pendiente del cliente por su DNI.</li>
+  <li>Hace clic en Generar Factura para confirmar el cobro.</li>
+</ol>
+
+<h2 id="comisiones">Liquidacion de comisiones</h2>
+<p>Disponible para el rol Gerente, en Reportes &gt; Liquidacion de Comisiones.</p>
+<ol>
+  <li>Ingresa el periodo a liquidar, formato <code>YYYY-MM</code> (por ejemplo <code>2026-07</code>).</li>
+  <li>Hace clic en Generar Liquidaciones. El sistema calcula automaticamente la comision de cada vendedor segun su volumen de ventas cobradas en ese periodo.</li>
+  <li>Selecciona una liquidacion pendiente de la lista y hace clic en Marcar como Pagada cuando corresponda.</li>
+</ol>
+
+<h2 id="bitacora">Bitacora y control de cambios</h2>
+<p>Disponible para el rol Administrador. La Bitacora (Administrador &gt; Ver Bitacora) muestra quien hizo que accion y cuando. El Control de Cambios (Administrador &gt; Bitacora de Cambios) muestra el historial de versiones de productos y proveedores, y permite restaurar una version anterior si se cargo algo mal.</p>
+
+<h2 id="dv">Verificacion de integridad (DV)</h2>
+<p>El sistema calcula automaticamente un digito verificador de las tablas criticas cada vez que se inicia la aplicacion, para detectar si algo fue modificado por fuera del sistema. Si encuentra una inconsistencia, te lo va a mostrar antes de dejarte continuar.</p>
+
+</main>
+</body>
+</html>

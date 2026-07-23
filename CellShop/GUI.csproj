@@ -159,6 +159,12 @@
     <Compile Include="frm_Clientes.Designer.cs">
       <DependentUpon>frm_Clientes.cs</DependentUpon>
     </Compile>
+    <Compile Include="frm_Comisiones.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_Comisiones.Designer.cs">
+      <DependentUpon>frm_Comisiones.cs</DependentUpon>
+    </Compile>
     <Compile Include="frm_Compra.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -251,6 +257,7 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SystemFontResolver.cs" />
     <Compile Include="Traductor.cs" />
     <EmbeddedResource Include="CargarIdioma.resx">
       <DependentUpon>CargarIdioma.cs</DependentUpon>
@@ -275,6 +282,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frm_Clientes.resx">
       <DependentUpon>frm_Clientes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_Comisiones.resx">
+      <DependentUpon>frm_Comisiones.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frm_Compra.resx">
       <DependentUpon>frm_Compra.cs</DependentUpon>
@@ -360,6 +370,9 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="ayuda.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="img\2.png" />
     <Content Include="img\3.ico" />
     <Content Include="img\3.png" />
